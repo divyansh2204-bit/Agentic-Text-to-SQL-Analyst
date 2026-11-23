@@ -12,7 +12,7 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 | 4 | Manual SQL reference queries (≥10, NEEDS HUMAN VERIFICATION) | done |
 | 5 | Security layer: SQLGlot validator, read-only executor, timeouts, row limits | done |
 | 6 | ChromaDB retrieval of schema docs + reference examples | done |
-| 7 | LangGraph agent (8 nodes), Ollama + deterministic mock LLM | pending |
+| 7 | LangGraph agent (8 nodes), Ollama + deterministic mock LLM | done |
 | 8 | Streamlit app with Plotly charts, history, status | pending |
 | 9 | Pytest suite | pending |
 | 10 | 30-question benchmark + evaluation runner, real run against Ollama | pending |
@@ -43,3 +43,8 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 - Phase 6 done: `retrieval/knowledge.py` (pinned schema map + 16 retrievable docs + live coverage doc),
   `retrieval/store.py` (ChromaDB, default ONNX MiniLM or offline hash embeddings), `retrieval/entities.py`
   (entity linker over DB vocabulary, synonyms + fuzzy), `scripts/build_index.py`. Next: phase 7 agent.
+- Phase 7 done: `agent/graph.py` (8 nodes: interpret, retrieve, generate, validate, execute, verify, analyze_error,
+  respond; max 3 attempts), `llm/ollama.py`, `llm/mock.py` (MockLLM + ScriptedLLM), `presentation/charts.py`.
+  Smoke test against Ollama qwen2.5-coder:7b: 3 answerable questions correct on attempt 1, ambiguous -> clarification,
+  forecast -> unsupported. ~15-20 s per answered question. Explanation numbers are checked against the result.
+  Next: phase 8 Streamlit app.
