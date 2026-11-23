@@ -125,6 +125,34 @@ def ungrounded_numbers(explanation: str, df, question: str = "") -> list[str]:
     return bad
 
 
+TABLE_COLUMNS = {
+    "states": ["state_id", "state_name"],
+    "districts": ["district_id", "state_id", "district_name"],
+    "markets": ["market_id", "district_id", "market_name"],
+    "commodities": ["commodity_id", "commodity_code", "commodity_name"],
+    "varieties": ["variety_id", "commodity_id", "variety_name"],
+    "price_records": ["price_record_id", "arrival_date", "market_id", "variety_id", "grade", "min_price",
+                      "max_price", "modal_price"],
+}
+
+
+def column_location_hint(message: str) -> str:
+    """For 'column x.grade does not exist', say which table really has `grade`."""
+    m = re.search(r'column "?(?:(\w+)\.)?"?(\w+)"? does not exist', message or "")
+    if not m:
+        return ""
+    qualifier, column = m.group(1), m.group(2).lower()
+    owners = [t for t, cols in TABLE_COLUMNS.items() if column in cols]
+    if owners:
+        where = " and ".join(owners)
+        prefix = f"'{qualifier}.{column}'" if qualifier else f"'{column}'"
+        return (f"{prefix} is wrong: column '{column}' belongs to table {where}; reference it through that "
+                f"table's alias (e.g. p.{column} for price_records).") if "price_records" in owners else (
+                f"{prefix} is wrong: column '{column}' belongs to table {where}.")
+    similar = [f"{t}.{c}" for t, cols in TABLE_COLUMNS.items() for c in cols if column in c or c in column]
+    return f"Column '{column}' does not exist in any table." + (f" Similar: {', '.join(similar)}." if similar else "")
+
+
 def _string_literals(sql: str) -> list[str]:
     try:
         tree = sqlglot.parse_one(sql, read="postgres")
@@ -324,6 +352,8 @@ def build_graph(deps: AgentDeps):
                 "22012": ("division_by_zero", "Use NULLIF(denominator, 0)."),
             }
             category, hint = hints.get(code, ("database_error", "Fix the error reported by PostgreSQL."))
+            if code == "42703":
+                hint = column_location_hint(message) + " " + hint
         entry = {"attempt": state.get("attempts", 0), "stage": err.get("stage"), "category": category,
                  "message": message, "hint": hint, "sql": state.get("sql")}
         history = list(state.get("error_history", [])) + [entry]

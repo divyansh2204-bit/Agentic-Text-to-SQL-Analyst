@@ -177,6 +177,12 @@ def main() -> None:
     if submitted and question.strip():
         pending = question.strip()
 
+    # Shareable links: ?q=<question> runs the question once per session.
+    url_q = st.query_params.get("q")
+    if url_q and not pending and st.session_state.get("url_q_done") != url_q:
+        st.session_state["url_q_done"] = url_q
+        pending = url_q.strip()
+
     if pending:
         try:
             agent = load_agent()

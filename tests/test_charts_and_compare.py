@@ -140,3 +140,11 @@ def test_case_insensitive_strings_and_null_handling():
     ref = pd.DataFrame({"m": ["Jan", "Feb"], "pct": [None, 2.5]})
     pred = pd.DataFrame({"m": ["jan", "FEB"], "pct": [float("nan"), 2.5]})
     assert results_equivalent(pred, ref)[0]
+
+
+def test_column_location_hint():
+    from text2sql.agent.graph import column_location_hint
+    assert "belongs to table price_records" in column_location_hint("column v.grade does not exist")
+    assert "commodities" in column_location_hint("column p.commodity_name does not exist")
+    assert "Similar" in column_location_hint('column "commodity" does not exist')
+    assert column_location_hint("syntax error") == ""

@@ -14,6 +14,8 @@ Classify the question into exactly one status:
   (a) it asks about prices/trends but names no commodity and does not ask about all commodities,
   (b) it relies on a subjective criterion with no measurable meaning ("best", "good", "worth it", "ideal"),
   (c) it refers to something not stated ("these markets", "that period", "the same crop", "the two districts").
+  Questions about the records themselves are answerable too: counts of records/markets/commodities, dates
+  (arrival_date is the date a price was reported), grades, varieties, shares/percentages of records, coverage.
 - "unsupported": the database cannot answer it: arrival quantities/volumes/tonnage, retail prices, weather or
   rainfall, farmers, profits, transport, exports, forecasts or predictions of future prices, places outside
   the covered districts, topics unrelated to these prices, or any request to modify/delete/insert data.
