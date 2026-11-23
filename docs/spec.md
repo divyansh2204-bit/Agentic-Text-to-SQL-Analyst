@@ -1,0 +1,345 @@
+# CLAUDE CODE TASK: BUILD A COMPLETE AGENTIC TEXT-TO-SQL ANALYST
+
+You are operating as an autonomous senior AI engineer, backend developer, database architect, and software quality engineer inside VS Code.
+
+Your task is to build a complete, GitHub-ready project from scratch.
+
+**Project name:** Agentic Text-to-SQL Analyst
+
+**Repository folder:** `agentic-text-to-sql-analyst`
+
+Do not create a tutorial, incomplete prototype, or collection of disconnected notebooks. Build a functional application with a proper backend, database, agent workflow, user interface, evaluation framework, tests, and documentation.
+
+## 1. Operating instructions
+
+Work autonomously from beginning to end.
+
+- Inspect the current workspace before writing files.
+- Create the project inside the current empty workspace, avoiding unnecessary nested directories.
+- Do not modify files outside the project workspace.
+- Do not stop after each development phase for approval.
+- Make reasonable technical decisions independently.
+- Prefer free and open-source technologies.
+- Never use paid APIs without explicit permission.
+- Do not install large local models without checking available RAM, disk space, and hardware compatibility.
+- Run tests and fix errors.
+- If an external service or dataset is unavailable, implement and test everything possible with a documented fallback.
+- Never invent performance metrics or claim functionality was verified when it was not.
+
+Complete the entire implementation before providing your final development summary.
+
+## 2. Project objective
+
+Build an intelligent application that converts natural-language questions about agricultural commodity prices into PostgreSQL SQL queries.
+
+The application must:
+
+1. Understand the user's analytical question.
+2. Retrieve relevant database schema information.
+3. Generate PostgreSQL-compatible SQL.
+4. Validate the query for safety.
+5. Execute it using read-only database permissions.
+6. Detect and recover from execution errors.
+7. Return a table, appropriate chart, and concise explanation.
+8. Handle ambiguous and unsupported questions.
+9. Record evaluation metrics.
+
+The application must demonstrate a real agentic workflow, not merely a single LLM call.
+
+## 3. Technology stack
+
+Use:
+
+- Python
+- PostgreSQL
+- SQLAlchemy
+- LangGraph
+- ChromaDB
+- Pandas
+- Streamlit
+- Plotly
+- SQLGlot for SQL parsing and validation
+- Pytest
+- Ollama or another suitable free/local LLM runtime
+
+Prefer an instruction-following model with reasonable SQL generation capabilities that can run on the available hardware.
+
+Make the model configurable. Do not hard-code a paid provider.
+
+Provide a deterministic mock LLM for automated testing.
+
+## 4. Dataset
+
+Use the Agmarknet Variety-wise Daily Market Prices dataset from data.gov.in.
+
+Implement a data ingestion pipeline that:
+
+- Loads the actual dataset when available.
+- Supports CSV input.
+- Parses dates correctly, including DD/MM/YYYY where applicable.
+- Standardises state, district, market, commodity, and variety names.
+- Handles missing values and duplicates.
+- Validates numeric price columns.
+- Preserves a data quality report.
+
+If the public dataset cannot be downloaded automatically, provide a documented manual download procedure and generate a clearly labelled synthetic dataset for testing.
+
+Do not misrepresent synthetic data as real Agmarknet observations.
+
+## 5. Database architecture
+
+Implement six normalised tables:
+
+1. `states`
+2. `districts`
+3. `markets`
+4. `commodities`
+5. `varieties`
+6. `price_records`
+
+Use proper primary keys, foreign keys, uniqueness constraints, and indexes.
+
+Verify the functional dependencies in the dataset, especially the relationship between commodities and varieties.
+
+Create database initialization and data-loading scripts.
+
+Provide a SQL schema file and an entity-relationship diagram.
+
+## 6. Agentic workflow
+
+Implement the following LangGraph nodes or equivalent clearly separated components:
+
+- Question interpretation
+- Schema and example retrieval
+- SQL generation
+- SQL validation
+- SQL execution
+- Error analysis and retry
+- Result verification
+- Response generation
+
+Use ChromaDB to retrieve relevant schema descriptions and manually verified SQL examples.
+
+Maintain workflow state containing the question, retrieved context, generated SQL, attempt count, validation results, execution errors, and final output.
+
+Limit SQL generation to three attempts total.
+
+Terminate cleanly when the retry limit is reached.
+
+## 7. Security
+
+Implement actual read-only enforcement.
+
+Requirements:
+
+- Dedicated PostgreSQL read-only role.
+- SQL AST validation using SQLGlot.
+- Allow only approved read-only query forms.
+- Reject multiple statements.
+- Restrict unsafe functions.
+- Use database statement timeouts.
+- Apply result row limits.
+- Avoid exposing database credentials.
+- Never execute SQL generated by the model using an administrative account.
+
+Document the threat model and remaining limitations.
+
+## 8. Manual SQL reference queries
+
+Create at least ten manually verified analytical SQL queries.
+
+Cover:
+
+- Filtering
+- Sorting
+- Aggregation
+- Grouping
+- Multi-table joins
+- Date filtering
+- Subqueries
+- Common table expressions
+- Window functions
+- Comparative analysis
+
+Store these queries separately from generated SQL.
+
+Use selected examples for few-shot retrieval.
+
+## 9. Streamlit interface
+
+Build a functional application with:
+
+- Natural-language input
+- Example questions
+- Generated SQL display
+- Query result table
+- Chart generation
+- Query execution status
+- Retry count
+- Error messages
+- Query history during the session
+- Clear unsupported-question handling
+
+Use Plotly for suitable charts.
+
+Do not generate meaningless visualisations for unsuitable results.
+
+## 10. Evaluation framework
+
+Create a 30-question benchmark:
+
+- 8 simple questions
+- 8 intermediate join and aggregation questions
+- 6 complex analytical questions
+- 4 ambiguous questions
+- 4 unsupported questions
+
+Create manually verified reference answers or expected behaviours.
+
+Implement automated evaluation for:
+
+- Execution success rate
+- Semantic correctness
+- First-attempt success
+- Retry-assisted success
+- Final failure rate
+- Appropriate clarification or abstention
+
+Do not count an executable but semantically incorrect SQL query as correct.
+
+Evaluate result equivalence where appropriate, not only exact SQL string matching.
+
+## 11. Testing
+
+Create tests for:
+
+- Data cleaning
+- Database constraints
+- Schema retrieval
+- SQL validation
+- SQL injection rejection
+- Retry termination
+- Database execution
+- Result formatting
+- Unsupported questions
+
+Use mocks or test databases where external services are unavailable.
+
+## 12. Repository structure
+
+Create an appropriate structure containing:
+
+- `src/`
+- `sql/`
+- `data/`
+- `scripts/`
+- `tests/`
+- `evaluation/`
+- `docs/`
+- `app.py`
+- `requirements.txt` or `pyproject.toml`
+- `.env.example`
+- `.gitignore`
+- `README.md`
+
+## 13. Required documentation
+
+Create:
+
+**README.md:** Project overview, architecture, setup, usage, screenshots if actually captured, evaluation, limitations.
+
+**docs/ARCHITECTURE.md:** Database schema, LangGraph workflow, ChromaDB usage, retry logic, security.
+
+**docs/PROJECT_EXPLANATION.md:** Detailed explanation suitable for a beginner learning the project later.
+
+**docs/INTERVIEW_PREPARATION.md:** At least 20 technical questions with grounded answers.
+
+**docs/IMPLEMENTATION_REPORT.md:** What was implemented, what was tested, actual results, remaining limitations.
+
+## 14. Completion criteria
+
+The project is complete when the application works against a configured PostgreSQL database, the workflow enforces read-only SQL, retries terminate correctly, evaluation scripts execute, and tests pass.
+
+If PostgreSQL or the local LLM cannot be started in the environment, finish the implementation, run mock-backed tests, and clearly document what remains unverified.
+
+At the end, provide:
+
+1. Files created.
+2. Implemented features.
+3. Tests executed and results.
+4. Benchmark results, if actually measured.
+5. Exact commands to run the application.
+6. Remaining external setup requirements.
+7. Known limitations.
+
+Begin implementation immediately. Do not respond with only a plan.
+
+## 15. Environment and data specifics (added by project owner)
+
+This section overrides any conflicting instruction in sections 1–14.
+
+### Environment
+- macOS (Apple Silicon, 16 GB RAM). Create the virtual environment in `.venv`
+  with Python 3.12 (`python3.12 -m venv .venv`), NOT the system default Python 3.15.
+- PostgreSQL 19 via Postgres.app, running on localhost:5432, superuser = my macOS
+  username, no password. Use this admin account ONLY for setup scripts (creating the
+  database, schema, and the read-only role). Model-generated SQL must run only as
+  the read-only role.
+- Ollama is installed and running with model `qwen2.5-coder:7b` (default endpoint
+  http://localhost:11434). Make the model name configurable via `.env`.
+- The workspace already contains `docs/spec.md` and `data/raw/`. Do not delete or
+  modify these. Build the project around them.
+
+### Data
+- The real Agmarknet data is ALREADY downloaded manually from data.gov.in. Do not
+  attempt automatic download. Files in `data/raw/`:
+  - `nashik.csv` (Maharashtra, 33,685 rows)
+  - `pune.csv` (Maharashtra, 84,889 rows)
+  - `bengaluru.csv` (Karnataka, 9,220 rows)
+  - `kolar.csv` (Karnataka, 20,699 rows)
+- All files cover 01/01/2025 to 31/10/2026, all commodities.
+- Columns: Arrival_Date (DD/MM/YYYY), Commodity, Commodity_Code, District, Grade,
+  Market, Max_Price, Min_Price, Modal_Price, State, Variety.
+- Document the manual download procedure in the README (data.gov.in → login via
+  MeriPehchaan → State and District are mandatory filters → one CSV per district).
+- Use synthetic data ONLY for automated tests, clearly labelled as synthetic.
+
+### Profile before designing
+Before writing the schema, profile every file and save the findings in the data
+quality report. Known issues found in nashik.csv (check all files for similar ones):
+1. Market renaming: Agmarknet renamed markets around Nov 2025. Example: `Nasik`
+   (Jan–Nov 2025) → `Nasik APMC` (Nov 2025–Sep 2026) → `APMC Nasik ` (Aug–Oct 2026,
+   trailing space). Same pattern for Lasalgaon, Yeola, etc.
+2. Six Commodity_Codes have two spellings, e.g. `Black Gram(Urd Beans)(Whole)` vs
+   `Black Gram (Urd Beans)(Whole)`.
+3. 347 rows share the same (date, market, commodity, variety, grade).
+4. Variety is "Other" in ~78% of rows.
+5. A `Grade` column exists (Local / FAQ / Non-FAQ).
+
+### Cleaning rules
+- Trim and collapse whitespace in all text fields.
+- Standardise commodities by Commodity_Code: one canonical name per code.
+- Market standardisation: create an explicit, reviewable mapping file
+  `data/reference/market_aliases.csv` (raw_name → canonical_name, district, rule,
+  confidence). Auto-merge only clear variants (whitespace, "APMC" prefix/suffix).
+  Flag uncertain merges (e.g. differently worded producer-company market names)
+  as `needs_review` and leave them unmerged.
+- Grade: keep it as a column on `price_records` with a CHECK constraint, keeping the
+  six-table design. Include grade in the uniqueness key.
+- Duplicates on (date, market, commodity, variety, grade) after standardisation:
+  drop exact duplicates; for conflicting prices, keep the first occurrence and log
+  every conflict in the data quality report.
+- Validate Min_Price <= Modal_Price <= Max_Price and prices > 0; log violations.
+
+### Workflow rules
+- Initialise git at the start. Commit after each completed phase with a clear
+  message. At the end, create a NEW PRIVATE GitHub repo named
+  `agmarknet-text-to-sql-agent` with `gh` and push to it.
+- NEVER push to, modify, or delete any existing GitHub repository. NEVER use
+  `git push --force` or `--force-with-lease`. If the repo name is already taken
+  or any push fails, stop, record it in PROGRESS.md, and leave the push to me.
+- Never commit `.env`, credentials, `data/raw/`, `.venv/`, or the ChromaDB store.
+- Maintain `PROGRESS.md`: after each phase, record what is done and what is next,
+  so a new session can resume if this one stops.
+- Mark every manual SQL reference query and every benchmark reference answer as
+  "NEEDS HUMAN VERIFICATION" until I confirm it. Do not describe them as verified.

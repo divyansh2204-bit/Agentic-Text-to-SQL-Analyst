@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/raw/
+data/processed/
+chroma_store/
+.chroma/
+evaluation/results/*.json
+!evaluation/results/.gitkeep
+.DS_Store
+*.egg-info/
+.streamlit/secrets.toml
