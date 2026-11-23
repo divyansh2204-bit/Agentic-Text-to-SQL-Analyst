@@ -1,0 +1,18 @@
+reject_reason,source_file,source_row,Arrival_Date,Commodity,Commodity_Code,District,Grade,Market,Max_Price,Min_Price,Modal_Price,State,Variety
+price_order_violation(min<=modal<=max),bengaluru.csv,1284,28/04/2026,Chennangi Dal,295,Bengaluru,Medium,Bengaluru APMC,7800,7500,7250,Karnataka,Chennangi Dal
+price_order_violation(min<=modal<=max),bengaluru.csv,2794,19/06/2026,Mustard,12,Bengaluru,FAQ,Bengaluru APMC,10500,8500,950,Karnataka,Other
+price_order_violation(min<=modal<=max),bengaluru.csv,3355,26/09/2026,Bengal Gram Dal(Chana Dal),263,Bengaluru,Medium,Bengaluru APMC,9800,7800,6800,Karnataka,Bengal Gram Dal
+price_order_violation(min<=modal<=max),bengaluru.csv,4400,18/06/2026,Peas Wet,174,Bengaluru,Local,"Binny Mill (F&V), Bengaluru APMC",13000,11000,1200,Karnataka,Peas Wet
+price_order_violation(min<=modal<=max),bengaluru.csv,7192,20/07/2026,Ridgeguard(Tori),160,Bengaluru,Local,Binny Mill (FF&V) Bengaluru APMC,2400,2500,2300,Karnataka,Ridgeguard(Tori)
+non_positive_price,kolar.csv,285,10/09/2025,Black Gram (Urd Beans)(Whole),8,Kolar,Local,Bangarpet,0,0,7050,Karnataka,Black Gram (Whole)
+non_positive_price,kolar.csv,907,23/10/2025,Paddy(Dhan)(Common),2,Kolar,Local,Bangarpet,0,0,2400,Karnataka,Paddy
+non_positive_price,kolar.csv,1186,29/09/2025,Paddy(Dhan)(Common),2,Kolar,Local,Bangarpet,0,0,1800,Karnataka,Paddy
+price_order_violation(min<=modal<=max),kolar.csv,5520,11/05/2026,Beans,94,Kolar,Small,Bhagepalli APMC,10000,9500,7000,Karnataka,Beans (Whole)
+price_order_violation(min<=modal<=max),kolar.csv,11824,24/11/2025,She Buffalo,217,Kolar,Local,Chintamani APMC,85000,40000,6000,Karnataka,She Baffelo
+non_positive_price,kolar.csv,12378,29/07/2025,Arhar (Tur/Red Gram)(Whole),49,Kolar,Local,Gowribidanoor,0,0,5550,Karnataka,Arhar (Whole)
+non_positive_price,kolar.csv,12634,16/06/2025,Paddy(Dhan)(Common),2,Kolar,FAQ,Gowribidanoor,0,0,2400,Karnataka,Paddy
+non_positive_price,kolar.csv,12888,04/06/2025,Ragi (Finger Millet),30,Kolar,FAQ,Gowribidanoor,0,0,3500,Karnataka,Local
+non_positive_price,kolar.csv,12922,18/07/2025,Ragi (Finger Millet),30,Kolar,Local,Gowribidanoor,0,0,4300,Karnataka,Local
+price_order_violation(min<=modal<=max),kolar.csv,13953,14/03/2026,Bottle gourd,82,Kolar,Local,Gowribidanoor APMC,1200,1000,800,Karnataka,Bottle Gourd
+price_order_violation(min<=modal<=max),kolar.csv,20540,18/07/2026,Mango,20,Kolar,Local,Srinivasapur APMC,1000,750,700,Karnataka,Neelam
+non_positive_price,nashik.csv,19131,12/08/2025,Apple,17,Nashik,Local,Nasik,18000,0,13000,Maharashtra,Other

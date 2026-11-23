@@ -5,9 +5,9 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 ## Phase plan
 | # | Phase | Status |
 |---|-------|--------|
-| 0 | Workspace inspection, git init, venv, PROGRESS.md | in progress |
-| 1 | Data profiling of all 4 raw CSVs → data quality report (profile section) | pending |
-| 2 | Cleaning pipeline + `data/reference/market_aliases.csv` + data quality report | pending |
+| 0 | Workspace inspection, git init, venv, PROGRESS.md | done |
+| 1 | Data profiling of all 4 raw CSVs → data quality report (profile section) | done |
+| 2 | Cleaning pipeline + `data/reference/market_aliases.csv` + data quality report | done |
 | 3 | PostgreSQL schema (6 tables), read-only role, init + load scripts, ER diagram | pending |
 | 4 | Manual SQL reference queries (≥10, NEEDS HUMAN VERIFICATION) | pending |
 | 5 | Security layer: SQLGlot validator, read-only executor, timeouts, row limits | pending |
@@ -27,3 +27,8 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 - gh CLI present
 
 ## Log
+- Phase 0-2 done: `scripts/prepare_data.py` profiles, cleans and de-duplicates. 148,493 raw rows -> 143,980 clean rows;
+  17 rejected (8 non-positive, 9 Min<=Modal<=Max violations); 4,061 exact duplicates dropped; 420 conflict groups
+  (435 rows dropped, all logged). 171 raw market names -> 73 canonical; 12 canonical groups flagged `needs_review`.
+  Grades observed: 8 values (not only Local/FAQ/Non-FAQ). Report: `data/quality/DATA_QUALITY_REPORT.md`.
+  Next: phase 3 (schema, roles, loader).

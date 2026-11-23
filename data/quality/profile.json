@@ -1,0 +1,1464 @@
+{
+  "profile": {
+    "bengaluru.csv": {
+      "rows": 9220,
+      "states": [
+        "Karnataka"
+      ],
+      "districts": [
+        "Bengaluru"
+      ],
+      "empty_values_per_column": {
+        "Arrival_Date": 0,
+        "Commodity": 0,
+        "Commodity_Code": 0,
+        "District": 0,
+        "Grade": 0,
+        "Market": 0,
+        "Max_Price": 0,
+        "Min_Price": 0,
+        "Modal_Price": 0,
+        "State": 0,
+        "Variety": 0
+      },
+      "invalid_dates": 0,
+      "date_min": "2026-04-01",
+      "date_max": "2026-10-31",
+      "non_numeric_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "non_positive_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "non_integer_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "price_order_violations": 5,
+      "grade_counts": {
+        "Local": 5319,
+        "Medium": 2303,
+        "FAQ": 1022,
+        "Large": 479,
+        "Small": 97
+      },
+      "variety_other_pct": 1.6,
+      "distinct_commodity_codes": 83,
+      "distinct_commodity_names": 83,
+      "codes_with_multiple_spellings": {},
+      "distinct_raw_market_names": 3,
+      "raw_market_names_with_whitespace_issues": [],
+      "markets": [
+        {
+          "raw_name": "Bengaluru APMC",
+          "rows": 3630,
+          "first_date": "2026-04-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Binny Mill (F&V), Bengaluru APMC",
+          "rows": 2375,
+          "first_date": "2026-04-01",
+          "last_date": "2026-07-21"
+        },
+        {
+          "raw_name": "Binny Mill (FF&V) Bengaluru APMC",
+          "rows": 3215,
+          "first_date": "2026-06-01",
+          "last_date": "2026-10-31"
+        }
+      ],
+      "rows_sharing_raw_key": 0,
+      "exact_duplicate_rows": 0
+    },
+    "kolar.csv": {
+      "rows": 20699,
+      "states": [
+        "Karnataka"
+      ],
+      "districts": [
+        "Kolar"
+      ],
+      "empty_values_per_column": {
+        "Arrival_Date": 0,
+        "Commodity": 0,
+        "Commodity_Code": 0,
+        "District": 0,
+        "Grade": 0,
+        "Market": 0,
+        "Max_Price": 0,
+        "Min_Price": 0,
+        "Modal_Price": 0,
+        "State": 0,
+        "Variety": 0
+      },
+      "invalid_dates": 0,
+      "date_min": "2025-01-01",
+      "date_max": "2026-10-31",
+      "non_numeric_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "non_positive_prices": {
+        "Min_Price": 7,
+        "Max_Price": 7,
+        "Modal_Price": 0
+      },
+      "non_integer_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "price_order_violations": 11,
+      "grade_counts": {
+        "Local": 15191,
+        "FAQ": 4500,
+        "Small": 572,
+        "Ref grade-1": 262,
+        "Medium": 117,
+        "Non-FAQ": 39,
+        "Ref grade-2": 18
+      },
+      "variety_other_pct": 3.2,
+      "distinct_commodity_codes": 102,
+      "distinct_commodity_names": 113,
+      "codes_with_multiple_spellings": {
+        "165": [
+          "Green Avare (W)",
+          "Green Avare(W)"
+        ],
+        "2": [
+          "Paddy(Common)",
+          "Paddy(Dhan)(Common)"
+        ],
+        "260": [
+          "Arhar Dal(Tur Dal)",
+          "Red gram split/Arhar dal/Tur dal"
+        ],
+        "263": [
+          "Bengal Gram Dal (Chana Dal)",
+          "Bengal Gram Dal(Chana Dal)"
+        ],
+        "264": [
+          "Black Gram Dal (Urd Dal)",
+          "Black Gram Dal(Urd Dal)"
+        ],
+        "265": [
+          "Green Gram Dal (Moong Dal)",
+          "Green Gram Dal(Moong Dal)"
+        ],
+        "30": [
+          "Ragi (Finger Millet)",
+          "Ragi(Finger Millet)"
+        ],
+        "49": [
+          "Arhar (Tur/Red Gram)(Whole)",
+          "Arhar(Tur/Red Gram)(Whole)",
+          "Red gram/Arhar/Tur(whole)"
+        ],
+        "8": [
+          "Black Gram (Urd Beans)(Whole)",
+          "Black Gram(Urd Beans)(Whole)"
+        ],
+        "9": [
+          "Green Gram (Moong)(Whole)",
+          "Green Gram(Moong)(Whole)"
+        ]
+      },
+      "distinct_raw_market_names": 18,
+      "raw_market_names_with_whitespace_issues": [],
+      "markets": [
+        {
+          "raw_name": "Bangarpet",
+          "rows": 1367,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Bangarpet APMC",
+          "rows": 3824,
+          "first_date": "2025-11-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Bhagepalli APMC",
+          "rows": 552,
+          "first_date": "2025-11-06",
+          "last_date": "2026-05-27"
+        },
+        {
+          "raw_name": "Chickkaballapura",
+          "rows": 1868,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Chickkaballapura APMC",
+          "rows": 1557,
+          "first_date": "2025-11-01",
+          "last_date": "2026-05-27"
+        },
+        {
+          "raw_name": "Chintamani",
+          "rows": 1514,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-02"
+        },
+        {
+          "raw_name": "Chintamani APMC",
+          "rows": 1315,
+          "first_date": "2025-11-01",
+          "last_date": "2026-05-27"
+        },
+        {
+          "raw_name": "Gowribidanoor",
+          "rows": 1283,
+          "first_date": "2025-01-01",
+          "last_date": "2025-10-31"
+        },
+        {
+          "raw_name": "Gowribidanoor APMC",
+          "rows": 1454,
+          "first_date": "2025-11-05",
+          "last_date": "2026-05-27"
+        },
+        {
+          "raw_name": "Kolar",
+          "rows": 2041,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Kolar APMC",
+          "rows": 2391,
+          "first_date": "2025-11-03",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Malur",
+          "rows": 314,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Malur APMC",
+          "rows": 415,
+          "first_date": "2025-11-03",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Mulabagilu",
+          "rows": 51,
+          "first_date": "2025-01-02",
+          "last_date": "2025-10-20"
+        },
+        {
+          "raw_name": "Mulabagilu APMC",
+          "rows": 114,
+          "first_date": "2025-12-09",
+          "last_date": "2026-05-27"
+        },
+        {
+          "raw_name": "Mulbagal APMC",
+          "rows": 377,
+          "first_date": "2026-04-03",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Srinivasapur",
+          "rows": 44,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Srinivasapur APMC",
+          "rows": 218,
+          "first_date": "2025-11-04",
+          "last_date": "2026-10-31"
+        }
+      ],
+      "rows_sharing_raw_key": 2,
+      "exact_duplicate_rows": 0
+    },
+    "nashik.csv": {
+      "rows": 33685,
+      "states": [
+        "Maharashtra"
+      ],
+      "districts": [
+        "Nashik"
+      ],
+      "empty_values_per_column": {
+        "Arrival_Date": 0,
+        "Commodity": 0,
+        "Commodity_Code": 0,
+        "District": 0,
+        "Grade": 0,
+        "Market": 0,
+        "Max_Price": 0,
+        "Min_Price": 0,
+        "Modal_Price": 0,
+        "State": 0,
+        "Variety": 0
+      },
+      "invalid_dates": 0,
+      "date_min": "2025-01-01",
+      "date_max": "2026-10-31",
+      "non_numeric_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "non_positive_prices": {
+        "Min_Price": 1,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "non_integer_prices": {
+        "Min_Price": 1,
+        "Max_Price": 0,
+        "Modal_Price": 111
+      },
+      "price_order_violations": 0,
+      "grade_counts": {
+        "Local": 22278,
+        "Non-FAQ": 6933,
+        "FAQ": 4474
+      },
+      "variety_other_pct": 78.5,
+      "distinct_commodity_codes": 75,
+      "distinct_commodity_names": 82,
+      "codes_with_multiple_spellings": {
+        "14": [
+          "Sunflower",
+          "Sunflower/Sunflower Seed"
+        ],
+        "172": [
+          "Mango (Raw-Ripe)",
+          "Mango(Raw-Ripe)"
+        ],
+        "49": [
+          "Arhar (Tur/Red Gram)(Whole)",
+          "Arhar(Tur/Red Gram)(Whole)",
+          "Red gram/Arhar/Tur(whole)"
+        ],
+        "8": [
+          "Black Gram (Urd Beans)(Whole)",
+          "Black Gram(Urd Beans)(Whole)"
+        ],
+        "9": [
+          "Green Gram (Moong)(Whole)",
+          "Green Gram(Moong)(Whole)"
+        ],
+        "92": [
+          "Cowpea (Lobia/Karamani)",
+          "Cowpea(Lobia/Karamani)"
+        ]
+      },
+      "distinct_raw_market_names": 83,
+      "raw_market_names_with_whitespace_issues": [
+        "APMC Chandwad ",
+        "APMC Devala ",
+        "APMC Dindori ",
+        "APMC Ghoti ",
+        "APMC Kalvan ",
+        "APMC Lasalgaon ",
+        "APMC Malegaon ",
+        "APMC Manmad ",
+        "APMC Nandgaon ",
+        "APMC Nasik ",
+        "APMC Pimpalgaon Baswant ",
+        "APMC Satana ",
+        "APMC Sinner ",
+        "APMC Yeola ",
+        "Dindori(Vani) ",
+        "Lasalgaon(Niphad) ",
+        "Lasalgaon(Vinchur) ",
+        "Nashik(Devlali) ",
+        "Pimpalgaon Baswant(Saykheda) ",
+        "Premium Krushi Utpanna Bazar ",
+        "Premium Krushi Utpanna Bazar  APMC",
+        "Shree Rameshwar Krushi Market ",
+        "Shree Rameshwar Krushi Market  APMC"
+      ],
+      "markets": [
+        {
+          "raw_name": "AGRICULTURE PRODUCE MARKET COMITEE CHANDWAD",
+          "rows": 256,
+          "first_date": "2026-05-02",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "APMC Chandwad ",
+          "rows": 125,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Devala ",
+          "rows": 230,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "APMC Dindori ",
+          "rows": 30,
+          "first_date": "2026-08-01",
+          "last_date": "2026-09-28"
+        },
+        {
+          "raw_name": "APMC Ghoti ",
+          "rows": 161,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Kalvan ",
+          "rows": 51,
+          "first_date": "2026-08-07",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "APMC Lasalgaon ",
+          "rows": 221,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Malegaon ",
+          "rows": 276,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Manmad ",
+          "rows": 185,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Nampur",
+          "rows": 40,
+          "first_date": "2026-08-06",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Nandgaon ",
+          "rows": 229,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Nasik ",
+          "rows": 1508,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Pimpalgaon Baswant ",
+          "rows": 166,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Satana ",
+          "rows": 180,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-29"
+        },
+        {
+          "raw_name": "APMC Sinner ",
+          "rows": 212,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "APMC Umrane",
+          "rows": 34,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "APMC Yeola ",
+          "rows": 203,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Chandvad",
+          "rows": 436,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Chandvad APMC",
+          "rows": 369,
+          "first_date": "2025-11-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "raw_name": "Devala",
+          "rows": 375,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Devala APMC",
+          "rows": 605,
+          "first_date": "2025-11-03",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Dindori",
+          "rows": 68,
+          "first_date": "2025-04-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Dindori APMC",
+          "rows": 58,
+          "first_date": "2026-03-24",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Dindori(Vani)",
+          "rows": 90,
+          "first_date": "2025-01-01",
+          "last_date": "2025-10-28"
+        },
+        {
+          "raw_name": "Dindori(Vani) ",
+          "rows": 36,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-29"
+        },
+        {
+          "raw_name": "Dindori(Vani) APMC",
+          "rows": 78,
+          "first_date": "2025-11-03",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Ghoti",
+          "rows": 302,
+          "first_date": "2025-01-08",
+          "last_date": "2025-10-28"
+        },
+        {
+          "raw_name": "Ghoti APMC",
+          "rows": 118,
+          "first_date": "2026-01-05",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Kalvan",
+          "rows": 198,
+          "first_date": "2025-01-02",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Kalvan APMC",
+          "rows": 178,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Lasalgaon",
+          "rows": 1313,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Lasalgaon APMC",
+          "rows": 700,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Lasalgaon(Niphad)",
+          "rows": 1002,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Lasalgaon(Niphad) ",
+          "rows": 243,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Lasalgaon(Niphad) APMC",
+          "rows": 911,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Lasalgaon(Vinchur)",
+          "rows": 396,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Lasalgaon(Vinchur) ",
+          "rows": 91,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Lasalgaon(Vinchur) APMC",
+          "rows": 406,
+          "first_date": "2025-11-05",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Malegaon",
+          "rows": 763,
+          "first_date": "2025-01-02",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Malegaon APMC",
+          "rows": 910,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Malharshree Farmers Producer Co Ltd",
+          "rows": 24,
+          "first_date": "2025-01-24",
+          "last_date": "2025-10-30"
+        },
+        {
+          "raw_name": "Malharshree Farmers Producer Co Ltd APMC",
+          "rows": 17,
+          "first_date": "2026-01-28",
+          "last_date": "2026-05-07"
+        },
+        {
+          "raw_name": "Malharshree Khajgi Krushi Utpann Bajar, Chandanpuri Tal Malegaon, Nashik",
+          "rows": 87,
+          "first_date": "2026-04-06",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Mankamneshwar Farmar Producer CoLtd Sanchalit Mank",
+          "rows": 33,
+          "first_date": "2025-04-04",
+          "last_date": "2025-06-20"
+        },
+        {
+          "raw_name": "Manmad",
+          "rows": 725,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Manmad APMC",
+          "rows": 573,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Nampur",
+          "rows": 140,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Nampur APMC",
+          "rows": 142,
+          "first_date": "2025-11-03",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Nandgaon",
+          "rows": 752,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Nandgaon APMC",
+          "rows": 658,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Nashik(Devlali)",
+          "rows": 779,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Nashik(Devlali) ",
+          "rows": 193,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Nashik(Devlali) APMC",
+          "rows": 573,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Nasik",
+          "rows": 5222,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Nasik APMC",
+          "rows": 4803,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Perfect Krishi Market Yard",
+          "rows": 9,
+          "first_date": "2025-09-24",
+          "last_date": "2025-10-31"
+        },
+        {
+          "raw_name": "Perfect Krishi Market Yard APMC",
+          "rows": 9,
+          "first_date": "2025-11-01",
+          "last_date": "2026-05-13"
+        },
+        {
+          "raw_name": "Perfect Krishi Market Yard Pvt Ltd, Dist Nashik",
+          "rows": 91,
+          "first_date": "2026-04-30",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Pimpalgaon",
+          "rows": 361,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Pimpalgaon APMC",
+          "rows": 253,
+          "first_date": "2025-11-01",
+          "last_date": "2026-06-17"
+        },
+        {
+          "raw_name": "Pimpalgaon Baswant APMC",
+          "rows": 163,
+          "first_date": "2026-05-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Pimpalgaon Baswant(Saykheda)",
+          "rows": 222,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-01"
+        },
+        {
+          "raw_name": "Pimpalgaon Baswant(Saykheda) ",
+          "rows": 45,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Pimpalgaon Baswant(Saykheda) APMC",
+          "rows": 202,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Premium Krushi Utpanna Bazar ",
+          "rows": 118,
+          "first_date": "2025-01-01",
+          "last_date": "2025-10-31"
+        },
+        {
+          "raw_name": "Premium Krushi Utpanna Bazar  APMC",
+          "rows": 12,
+          "first_date": "2025-11-05",
+          "last_date": "2026-05-12"
+        },
+        {
+          "raw_name": "Premium Krushi Utpanna Bazar, Nashik",
+          "rows": 50,
+          "first_date": "2026-04-15",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Satana",
+          "rows": 563,
+          "first_date": "2025-01-09",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Satana APMC",
+          "rows": 537,
+          "first_date": "2025-11-03",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Shivsiddha Govind Producer Company Limited Sanchal",
+          "rows": 134,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Shivsiddha Govind Producer Company Limited Sanchal APMC",
+          "rows": 74,
+          "first_date": "2025-11-01",
+          "last_date": "2026-05-13"
+        },
+        {
+          "raw_name": "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krush Utpann Bajar, Samati-Nashik",
+          "rows": 62,
+          "first_date": "2026-04-02",
+          "last_date": "2026-08-04"
+        },
+        {
+          "raw_name": "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krushi Utpann Bajar Samati-Abhona-Kalwan",
+          "rows": 56,
+          "first_date": "2026-07-02",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Shree Rameshwar Krushi Market ",
+          "rows": 31,
+          "first_date": "2025-01-07",
+          "last_date": "2025-10-03"
+        },
+        {
+          "raw_name": "Shree Rameshwar Krushi Market  APMC",
+          "rows": 10,
+          "first_date": "2025-12-24",
+          "last_date": "2026-05-07"
+        },
+        {
+          "raw_name": "Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik",
+          "rows": 42,
+          "first_date": "2026-04-16",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Sinner",
+          "rows": 304,
+          "first_date": "2025-01-03",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Sinner APMC",
+          "rows": 354,
+          "first_date": "2025-11-02",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Suragana",
+          "rows": 5,
+          "first_date": "2025-02-12",
+          "last_date": "2025-03-27"
+        },
+        {
+          "raw_name": "Umrane",
+          "rows": 73,
+          "first_date": "2025-01-02",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Umrane APMC",
+          "rows": 74,
+          "first_date": "2025-11-07",
+          "last_date": "2026-08-25"
+        },
+        {
+          "raw_name": "Yeola",
+          "rows": 799,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Yeola APMC",
+          "rows": 558,
+          "first_date": "2025-11-01",
+          "last_date": "2026-08-31"
+        }
+      ],
+      "rows_sharing_raw_key": 694,
+      "exact_duplicate_rows": 0
+    },
+    "pune.csv": {
+      "rows": 84889,
+      "states": [
+        "Maharashtra"
+      ],
+      "districts": [
+        "Pune"
+      ],
+      "empty_values_per_column": {
+        "Arrival_Date": 0,
+        "Commodity": 0,
+        "Commodity_Code": 0,
+        "District": 0,
+        "Grade": 0,
+        "Market": 0,
+        "Max_Price": 0,
+        "Min_Price": 0,
+        "Modal_Price": 0,
+        "State": 0,
+        "Variety": 0
+      },
+      "invalid_dates": 0,
+      "date_min": "2025-01-01",
+      "date_max": "2026-10-31",
+      "non_numeric_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "non_positive_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "non_integer_prices": {
+        "Min_Price": 0,
+        "Max_Price": 0,
+        "Modal_Price": 0
+      },
+      "price_order_violations": 0,
+      "grade_counts": {
+        "Local": 77140,
+        "FAQ": 6293,
+        "Non-FAQ": 1456
+      },
+      "variety_other_pct": 91.9,
+      "distinct_commodity_codes": 97,
+      "distinct_commodity_names": 111,
+      "codes_with_multiple_spellings": {
+        "14": [
+          "Sunflower",
+          "Sunflower/Sunflower Seed"
+        ],
+        "172": [
+          "Mango (Raw-Ripe)",
+          "Mango(Raw-Ripe)"
+        ],
+        "182": [
+          "Jack Fruit",
+          "Jack Fruit(Ripe)"
+        ],
+        "296": [
+          "Elephant Yam (Suran)",
+          "Elephant Yam(Suran)/Amorphophallus"
+        ],
+        "298": [
+          "French Beans (Frasbean)",
+          "French Beans(Frasbean)"
+        ],
+        "30": [
+          "Ragi (Finger Millet)",
+          "Ragi(Finger Millet)"
+        ],
+        "302": [
+          "Little gourd (Kundru)",
+          "Little gourd(Kundru)"
+        ],
+        "303": [
+          "Pointed gourd (Parval)",
+          "Pointed gourd(Parval)"
+        ],
+        "49": [
+          "Arhar (Tur/Red Gram)(Whole)",
+          "Arhar(Tur/Red Gram)(Whole)",
+          "Red gram/Arhar/Tur(whole)"
+        ],
+        "63": [
+          "Lentil (Masur)(Whole)",
+          "Lentil(Masur)(Whole)"
+        ],
+        "8": [
+          "Black Gram (Urd Beans)(Whole)",
+          "Black Gram(Urd Beans)(Whole)"
+        ],
+        "9": [
+          "Green Gram (Moong)(Whole)",
+          "Green Gram(Moong)(Whole)"
+        ],
+        "92": [
+          "Cowpea (Lobia/Karamani)",
+          "Cowpea(Lobia/Karamani)"
+        ]
+      },
+      "distinct_raw_market_names": 67,
+      "raw_market_names_with_whitespace_issues": [
+        "APMC Baramati ",
+        "APMC Bhor ",
+        "APMC Dound ",
+        "APMC Indapur ",
+        "APMC Junnar ",
+        "APMC Khed ",
+        "APMC Manchar ",
+        "APMC Nira ",
+        "APMC Pune ",
+        "APMC Shirur ",
+        "Indapur(Bhigwan) ",
+        "Junnar(Alephata) ",
+        "Junnar(Bhlhe) ",
+        "Junnar(Narayangaon) ",
+        "Junnar(Otur) ",
+        "Khed(Chakan) ",
+        "Nira(Saswad) ",
+        "Pune(Khadiki) ",
+        "Pune(Manjri) ",
+        "Pune(Moshi) ",
+        "Pune(Pimpri) "
+      ],
+      "markets": [
+        {
+          "raw_name": "APMC Baramati",
+          "rows": 170,
+          "first_date": "2026-09-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Baramati ",
+          "rows": 258,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-20"
+        },
+        {
+          "raw_name": "APMC Bhor ",
+          "rows": 16,
+          "first_date": "2026-08-08",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Dound ",
+          "rows": 22,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-29"
+        },
+        {
+          "raw_name": "APMC Indapur ",
+          "rows": 119,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "APMC Junnar ",
+          "rows": 17,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-29"
+        },
+        {
+          "raw_name": "APMC Khed ",
+          "rows": 605,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "APMC Manchar ",
+          "rows": 878,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Nira ",
+          "rows": 16,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-29"
+        },
+        {
+          "raw_name": "APMC Pune ",
+          "rows": 2562,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "APMC Shirur ",
+          "rows": 152,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-29"
+        },
+        {
+          "raw_name": "Baramati",
+          "rows": 434,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Baramati APMC",
+          "rows": 652,
+          "first_date": "2025-11-05",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Bhor",
+          "rows": 37,
+          "first_date": "2025-01-25",
+          "last_date": "2025-11-01"
+        },
+        {
+          "raw_name": "Bhor APMC",
+          "rows": 20,
+          "first_date": "2025-11-01",
+          "last_date": "2026-08-23"
+        },
+        {
+          "raw_name": "Dound",
+          "rows": 144,
+          "first_date": "2025-01-02",
+          "last_date": "2025-11-02"
+        },
+        {
+          "raw_name": "Dound APMC",
+          "rows": 65,
+          "first_date": "2025-11-02",
+          "last_date": "2026-08-09"
+        },
+        {
+          "raw_name": "Indapur",
+          "rows": 56,
+          "first_date": "2025-03-06",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Indapur APMC",
+          "rows": 106,
+          "first_date": "2025-11-07",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Indapur(Bhigwan)",
+          "rows": 58,
+          "first_date": "2025-04-13",
+          "last_date": "2025-09-21"
+        },
+        {
+          "raw_name": "Indapur(Bhigwan) ",
+          "rows": 11,
+          "first_date": "2026-09-20",
+          "last_date": "2026-10-25"
+        },
+        {
+          "raw_name": "Indapur(Bhigwan) APMC",
+          "rows": 20,
+          "first_date": "2026-05-03",
+          "last_date": "2026-06-21"
+        },
+        {
+          "raw_name": "Indapur(Nimgaon Ketki)",
+          "rows": 28,
+          "first_date": "2025-01-15",
+          "last_date": "2025-11-01"
+        },
+        {
+          "raw_name": "Indapur(Nimgaon Ketki) APMC",
+          "rows": 24,
+          "first_date": "2025-11-01",
+          "last_date": "2026-07-11"
+        },
+        {
+          "raw_name": "Junnar",
+          "rows": 51,
+          "first_date": "2025-01-09",
+          "last_date": "2025-10-30"
+        },
+        {
+          "raw_name": "Junnar APMC",
+          "rows": 62,
+          "first_date": "2025-11-27",
+          "last_date": "2026-08-30"
+        },
+        {
+          "raw_name": "Junnar(Alephata)",
+          "rows": 82,
+          "first_date": "2025-01-03",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Junnar(Alephata) ",
+          "rows": 63,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-30"
+        },
+        {
+          "raw_name": "Junnar(Alephata) APMC",
+          "rows": 114,
+          "first_date": "2025-11-04",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Junnar(Bhlhe)",
+          "rows": 17,
+          "first_date": "2025-01-27",
+          "last_date": "2025-09-15"
+        },
+        {
+          "raw_name": "Junnar(Bhlhe) ",
+          "rows": 12,
+          "first_date": "2026-08-03",
+          "last_date": "2026-10-26"
+        },
+        {
+          "raw_name": "Junnar(Bhlhe) APMC",
+          "rows": 22,
+          "first_date": "2025-12-15",
+          "last_date": "2026-08-31"
+        },
+        {
+          "raw_name": "Junnar(Narayangaon)",
+          "rows": 2343,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Junnar(Narayangaon) ",
+          "rows": 735,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Junnar(Narayangaon) APMC",
+          "rows": 2638,
+          "first_date": "2025-11-01",
+          "last_date": "2026-08-31"
+        },
+        {
+          "raw_name": "Junnar(Otur)",
+          "rows": 2214,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Junnar(Otur) ",
+          "rows": 572,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Junnar(Otur) APMC",
+          "rows": 2177,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Khed",
+          "rows": 723,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Khed APMC",
+          "rows": 925,
+          "first_date": "2025-11-02",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Khed(Chakan)",
+          "rows": 2973,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Khed(Chakan) ",
+          "rows": 864,
+          "first_date": "2026-08-02",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Khed(Chakan) APMC",
+          "rows": 2700,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Khed(Shel Pimpalgaon) APMC",
+          "rows": 6,
+          "first_date": "2026-04-21",
+          "last_date": "2026-06-14"
+        },
+        {
+          "raw_name": "Manchar",
+          "rows": 2556,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Manchar APMC",
+          "rows": 2086,
+          "first_date": "2025-11-02",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Nira",
+          "rows": 4,
+          "first_date": "2025-06-27",
+          "last_date": "2025-10-14"
+        },
+        {
+          "raw_name": "Nira APMC",
+          "rows": 8,
+          "first_date": "2026-02-04",
+          "last_date": "2026-08-23"
+        },
+        {
+          "raw_name": "Nira(Saswad)",
+          "rows": 10,
+          "first_date": "2025-01-01",
+          "last_date": "2025-10-15"
+        },
+        {
+          "raw_name": "Nira(Saswad) ",
+          "rows": 30,
+          "first_date": "2026-08-05",
+          "last_date": "2026-10-28"
+        },
+        {
+          "raw_name": "Nira(Saswad) APMC",
+          "rows": 23,
+          "first_date": "2026-03-11",
+          "last_date": "2026-08-26"
+        },
+        {
+          "raw_name": "Pune",
+          "rows": 9885,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Pune APMC",
+          "rows": 9311,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Pune(Khadiki)",
+          "rows": 2845,
+          "first_date": "2025-01-03",
+          "last_date": "2025-11-02"
+        },
+        {
+          "raw_name": "Pune(Khadiki) ",
+          "rows": 989,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Pune(Khadiki) APMC",
+          "rows": 2401,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Pune(Manjri)",
+          "rows": 4169,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-03"
+        },
+        {
+          "raw_name": "Pune(Manjri) ",
+          "rows": 1407,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Pune(Manjri) APMC",
+          "rows": 4632,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Pune(Moshi)",
+          "rows": 5782,
+          "first_date": "2025-01-02",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Pune(Moshi) ",
+          "rows": 1772,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Pune(Moshi) APMC",
+          "rows": 6013,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-01"
+        },
+        {
+          "raw_name": "Pune(Pimpri)",
+          "rows": 2046,
+          "first_date": "2025-01-01",
+          "last_date": "2025-11-04"
+        },
+        {
+          "raw_name": "Pune(Pimpri) ",
+          "rows": 604,
+          "first_date": "2026-08-01",
+          "last_date": "2026-10-31"
+        },
+        {
+          "raw_name": "Pune(Pimpri) APMC",
+          "rows": 1942,
+          "first_date": "2025-11-01",
+          "last_date": "2026-09-02"
+        },
+        {
+          "raw_name": "Shirur",
+          "rows": 342,
+          "first_date": "2025-01-01",
+          "last_date": "2025-10-31"
+        },
+        {
+          "raw_name": "Shirur APMC",
+          "rows": 269,
+          "first_date": "2025-11-10",
+          "last_date": "2026-09-02"
+        }
+      ],
+      "rows_sharing_raw_key": 128,
+      "exact_duplicate_rows": 0
+    }
+  },
+  "cleaning": {
+    "input_rows": 148493,
+    "rejected_rows": 17,
+    "reject_reasons": {
+      "price_order_violation(min<=modal<=max)": 9,
+      "non_positive_price": 8
+    },
+    "rows_in_duplicate_groups": 8976,
+    "exact_duplicates_dropped": 4061,
+    "conflict_groups": 420,
+    "conflicting_rows_dropped": 435,
+    "output_rows": 143980
+  },
+  "functional_dependencies": {
+    "commodity_code -> commodity (violations)": 0,
+    "commodity -> commodity_code (violations)": 0,
+    "district -> state (violations)": 0,
+    "(district, market) -> state (violations)": 0,
+    "market name -> district (violations, names reused across districts)": 0,
+    "variety -> commodity (violations)": 11,
+    "variety names used by >1 commodity": {
+      "Other": 111,
+      "Local": 13,
+      "Medium": 3,
+      "White": 3,
+      "Achhu": 2,
+      "Black": 2,
+      "Fine": 2,
+      "Red": 2,
+      "Sona": 2,
+      "Unde": 2,
+      "Yellow": 2
+    },
+    "distinct (commodity, variety) pairs": 293,
+    "distinct variety names": 160
+  }
+}
