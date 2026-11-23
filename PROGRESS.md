@@ -9,8 +9,8 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 | 1 | Data profiling of all 4 raw CSVs → data quality report (profile section) | done |
 | 2 | Cleaning pipeline + `data/reference/market_aliases.csv` + data quality report | done |
 | 3 | PostgreSQL schema (6 tables), read-only role, init + load scripts, ER diagram | done |
-| 4 | Manual SQL reference queries (≥10, NEEDS HUMAN VERIFICATION) | pending |
-| 5 | Security layer: SQLGlot validator, read-only executor, timeouts, row limits | pending |
+| 4 | Manual SQL reference queries (≥10, NEEDS HUMAN VERIFICATION) | done |
+| 5 | Security layer: SQLGlot validator, read-only executor, timeouts, row limits | done |
 | 6 | ChromaDB retrieval of schema docs + reference examples | pending |
 | 7 | LangGraph agent (8 nodes), Ollama + deterministic mock LLM | pending |
 | 8 | Streamlit app with Plotly charts, history, status | pending |
@@ -36,3 +36,7 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
   (COPY, 143,980 price_records). psql checks: role cannot INSERT/CREATE even with `BEGIN READ WRITE`; pg_read_file denied.
   Note: Postgres.app pg_hba uses `trust` locally, so passwords are not checked (privileges still enforced).
   Next: phase 4 reference queries.
+- Phases 4-5 done: 12 reference queries in `sql/reference_queries.sql` (all NEEDS HUMAN VERIFICATION; all execute as
+  read-only role). `security/validator.py` (SQLGlot allow-list) + `db/executor.py` (role verification refuses superuser,
+  BEGIN READ ONLY, SET LOCAL statement_timeout, row cap). Timeout verified (cross join cancelled, SQLSTATE 57014).
+  Next: phase 6 ChromaDB retrieval.
