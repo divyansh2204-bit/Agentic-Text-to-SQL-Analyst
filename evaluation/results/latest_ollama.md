@@ -1,6 +1,6 @@
 # Benchmark results - ollama:qwen2.5-coder:7b
 
-- Run at: 2026-11-24T03:09:00 (duration 341 s)
+- Run at: 2026-11-24T03:16:06 (duration 386 s)
 - Benchmark: `evaluation/benchmark.json` (30 items; reference answers NEEDS HUMAN VERIFICATION)
 - Database: `agmarknet`; max attempts 3; embeddings `default`
 
@@ -8,24 +8,24 @@
 
 | Metric | Value |
 |---|---|
-| execution_success_rate | 86.4% |
-| semantic_accuracy | 77.3% |
-| first_attempt_success | 77.3% |
+| execution_success_rate | 90.9% |
+| semantic_accuracy | 81.8% |
+| first_attempt_success | 81.8% |
 | retry_assisted_success | 0.0% |
 | final_failure_rate | 4.5% |
-| false_abstention_rate | 9.1% |
+| false_abstention_rate | 4.5% |
 | clarification_accuracy | 100.0% |
 | abstention_accuracy | 100.0% |
-| overall_behavior_accuracy | 83.3% |
+| overall_behavior_accuracy | 86.7% |
 | executable_but_wrong (count) | 2 |
-| mean_attempts_answerable | 1.0 |
-| mean_latency_ms | 11341.7 |
+| mean_attempts_answerable | 1.045 |
+| mean_latency_ms | 12846.1 |
 
 ## By category
 
 | Category | Correct / N | Accuracy |
 |---|---|---|
-| simple | 7 / 8 | 87.5% |
+| simple | 8 / 8 | 100.0% |
 | intermediate | 7 / 8 | 87.5% |
 | complex | 3 / 6 | 50.0% |
 | ambiguous | 4 / 4 | 100.0% |
@@ -38,7 +38,7 @@
 | S01 | answered | 1 | yes | equivalent (column mapping {'markets': 'market_count'}) |
 | S02 | answered | 1 | yes | equivalent (column mapping {'district_name': 'district_name'}) |
 | S03 | answered | 1 | yes | equivalent (column mapping {'max_modal_price': 'highest_modal_price'}) |
-| S04 | unsupported | 0 | NO | no executed result (status unsupported) |
+| S04 | answered | 1 | yes | equivalent (column mapping {'first_date': 'earliest_arrival_date'}) |
 | S05 | answered | 1 | yes | equivalent (column mapping {'records': 'records'}) |
 | S06 | answered | 1 | yes | equivalent (column mapping {'modal_price': 'modal_price'}) |
 | S07 | answered | 1 | yes | equivalent (column mapping {'grade': 'grade'}) |

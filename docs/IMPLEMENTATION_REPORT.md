@@ -79,7 +79,42 @@ The question "Show the monthly average price of tomato in Kolar district during 
 
 ## 4. Benchmark results (measured)
 
-<!-- BENCHMARK -->
+| Metric | Run 1 (baseline) | Run 2 (after 2 general fixes) |
+|---|---|---|
+| Execution success rate (22 answerable) | 86.4% (19/22) | 90.9% (20/22) |
+| **Semantic accuracy** (result-equivalent) | **77.3% (17/22)** | **81.8% (18/22)** |
+| First-attempt success | 77.3% | 81.8% |
+| Retry-assisted success | 0.0% | 0.0% |
+| Final failure rate | 4.5% (1/22) | 4.5% (1/22) |
+| False abstention (answerable → clarify/unsupported) | 9.1% (2/22) | 4.5% (1/22) |
+| Executable but wrong | 2 | 2 |
+| Clarification accuracy (4 ambiguous) | 100% (4/4) | 100% (4/4) |
+| Abstention accuracy (4 unsupported) | 100% (4/4) | 100% (4/4) |
+| Overall behaviour accuracy (30) | 83.3% (25/30) | 86.7% (26/30) |
+| Mean latency per question | 11.3 s | 12.8 s |
+
+By category (run 2): simple 8/8, intermediate 7/8, complex 4/6, ambiguous 4/4, unsupported 4/4.
+
+Remaining failures in run 2:
+- **I05** (avg potato price per grade): the model wrote `v.grade` (grade is on `price_records`) in all 3 attempts,
+  even though the run-2 retry hint states explicitly that `grade` belongs to `price_records` and should be written `p.grade`. The retry loop
+  terminated correctly but did not recover. Retry-assisted success was 0 in both runs, so with this 7B model the
+  feedback loop has not yet produced a measured accuracy gain.
+- **C01** (top market per district): `ORDER BY ... LIMIT 1` instead of a per-district ranking. Executable but wrong.
+- **C04** (largest Sep→Oct increase): `LAG` applied across markets instead of across months. Executable but wrong.
+- **C05** (grade share per state): wrongly classified as unsupported.
+
+Changes between runs: (1) the interpreter prompt now says record-level questions (counts, dates, grades,
+shares) are answerable and that `arrival_date` is the report date (this fixed S04, not C05); (2) `undefined_column` errors
+now get a hint naming the table that owns the column. Both changes are general, but they were motivated by run-1
+failures on this same benchmark, and there is no held-out set, so run 2 is optimistic. Reference answers are
+NEEDS HUMAN VERIFICATION. Ollama ran with temperature 0 and seed 7.
+
+Raw outputs: `evaluation/results/20261124_030900_ollama_qwen2.5-coder_7b.json` (run 1),
+`evaluation/results/20261124_031606_ollama_qwen2.5-coder_7b.json` (run 2), with Markdown summaries
+`run1_ollama_baseline.md` and `run2_ollama_after_fixes.md`. A mock run (`latest_mock.md`, 30/30) is a **pipeline
+smoke test only**: the mock is given the reference SQL, so it measures plumbing, not model quality.
+
 
 ## 5. Remaining limitations / open items
 
@@ -94,5 +129,7 @@ The question "Show the monthly average price of tomato in Kolar district during 
 5. **Latency.** 3 LLM calls per answered question. The mean latency per benchmark run is in section 4.
 6. **Local auth.** `trust` in Postgres.app's pg_hba.conf (outside this project, not changed).
 7. **Units** are not in the source CSV; the docs assume Rs/quintal (crops) and Rs/head (livestock), following Agmarknet convention.
-8. **Not implemented:** multi-turn clarification (the user re-asks with more detail), per-user rate limiting,
+8. **Explanation accuracy.** Only numbers in LLM explanations are verified. In the README screenshot the model says
+   Nashik was "consistently higher across all months", which the chart contradicts for some spring months.
+9. **Not implemented:** multi-turn clarification (the user re-asks with more detail), per-user rate limiting,
    query-cost estimation with `EXPLAIN`.

@@ -112,8 +112,8 @@ reported as `executable_but_wrong`.
 See `evaluation/results/` and the README. Run 1 (baseline, `qwen2.5-coder:7b`): 17/22 answerable correct (77.3%),
 all 17 on the first attempt; 4/4 clarifications; 4/4 abstentions; 25/30 overall. Two failures were executable but
 wrong (C01 used `LIMIT 1` where a per-district ranking was needed; C04 misused `LAG`). Two were wrongly classified as
-unsupported, and one failed all 3 attempts on `v.grade`. After two general fixes, run 2's numbers are in
-`docs/IMPLEMENTATION_REPORT.md`. Caveat: the fixes were informed by the same benchmark, there is no held-out set, and the
+unsupported, and one failed all 3 attempts on `v.grade`. After two general fixes, run 2 reached 18/22 (81.8%) and 26/30 overall; I05 still failed because the model
+repeated `v.grade` despite the new hint, so retry-assisted success stayed at 0. Caveat: the fixes were informed by the same benchmark, there is no held-out set, and the
 reference answers still need human verification.
 
 ### 18. What are the limitations of this evaluation?

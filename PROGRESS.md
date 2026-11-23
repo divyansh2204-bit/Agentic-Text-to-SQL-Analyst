@@ -15,8 +15,8 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 | 7 | LangGraph agent (8 nodes), Ollama + deterministic mock LLM | done |
 | 8 | Streamlit app with Plotly charts, history, status | done |
 | 9 | Pytest suite | done |
-| 10 | 30-question benchmark + evaluation runner, real run against Ollama | pending |
-| 11 | Documentation (README, ARCHITECTURE, PROJECT_EXPLANATION, INTERVIEW_PREPARATION, IMPLEMENTATION_REPORT) | pending |
+| 10 | 30-question benchmark + evaluation runner, real run against Ollama | done |
+| 11 | Documentation (README, ARCHITECTURE, PROJECT_EXPLANATION, INTERVIEW_PREPARATION, IMPLEMENTATION_REPORT) | done |
 | 12 | Create private GitHub repo `agmarknet-text-to-sql-agent` and push | pending |
 
 ## Environment (verified 2026-11-24)
@@ -51,3 +51,6 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 - Phases 8-9 done: `app.py` (verified via streamlit AppTest with Ollama: answered, chart, SQL shown).
   168 pytest tests pass (`tests/`), PostgreSQL tests use throw-away DB `agmarknet_test` + role `agmarknet_test_reader`
   with SYNTHETIC data (`src/text2sql/data/synthetic.py`). Next: phase 10 Ollama benchmark run + docs.
+- Phases 10-11 done: benchmark run 1 (baseline) 17/22 answerable correct, 25/30 overall; run 2 (after interpreter
+  clarification + column-location hint) 18/22, 26/30. Results in `evaluation/results/`. Docs + screenshots written.
+  Next: phase 12 — verify no secrets/data tracked, create private repo `agmarknet-text-to-sql-agent`, push.
