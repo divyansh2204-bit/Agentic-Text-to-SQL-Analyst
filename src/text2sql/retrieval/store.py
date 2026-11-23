@@ -31,7 +31,7 @@ class HashEmbeddingFunction(EmbeddingFunction[Documents]):
     downloaded. Quality is lower than a neural embedding but fully reproducible.
     """
 
-    DIM = 512
+    DIM = 4096
 
     def __init__(self) -> None:
         pass
@@ -39,12 +39,15 @@ class HashEmbeddingFunction(EmbeddingFunction[Documents]):
     def __call__(self, input: Documents) -> Embeddings:  # noqa: A002 - chroma API name
         out = []
         for doc in input:
-            vec = [0.0] * self.DIM
+            counts: dict[int, int] = {}
             tokens = re.findall(r"[a-z0-9]+", doc.lower())
             grams = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:])]
             for tok in grams:
-                h = int(hashlib.md5(tok.encode()).hexdigest(), 16)
-                vec[h % self.DIM] += 1.0 if (h >> 64) % 2 else -1.0
+                idx = int(hashlib.md5(tok.encode()).hexdigest(), 16) % self.DIM
+                counts[idx] = counts.get(idx, 0) + 1
+            vec = [0.0] * self.DIM
+            for idx, n in counts.items():
+                vec[idx] = 1.0 + math.log(n)  # sublinear term frequency
             norm = math.sqrt(sum(v * v for v in vec)) or 1.0
             out.append([v / norm for v in vec])
         return out

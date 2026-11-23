@@ -1,0 +1,364 @@
+[
+  {
+    "id": "S01",
+    "category": "simple",
+    "question": "How many markets are there in Nashik district?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT COUNT(*) AS markets FROM markets m JOIN districts d ON d.district_id = m.district_id WHERE d.district_name = 'Nashik'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "S02",
+    "category": "simple",
+    "question": "List all districts in Karnataka.",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT d.district_name FROM districts d JOIN states s ON s.state_id = d.state_id WHERE s.state_name = 'Karnataka'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "S03",
+    "category": "simple",
+    "question": "What was the highest modal price of Garlic recorded in Pune district?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT MAX(p.modal_price) AS max_modal_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Garlic' AND d.district_name = 'Pune'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "S04",
+    "category": "simple",
+    "question": "What is the earliest arrival date in the data for Bengaluru district?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT MIN(p.arrival_date) AS first_date FROM price_records p JOIN markets m ON m.market_id = p.market_id JOIN districts d ON d.district_id = m.district_id WHERE d.district_name = 'Bengaluru'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "S05",
+    "category": "simple",
+    "question": "How many price records are there for Potato?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT COUNT(*) AS records FROM price_records p JOIN varieties v ON v.variety_id = p.variety_id JOIN commodities c ON c.commodity_id = v.commodity_id WHERE c.commodity_name = 'Potato'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "S06",
+    "category": "simple",
+    "question": "What was the modal price of Onion at Lasalgaon market on 15 October 2026?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT p.modal_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Onion' AND m.market_name = 'Lasalgaon' AND p.arrival_date = DATE '2026-10-15'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "S07",
+    "category": "simple",
+    "question": "Which grades appear in the price records for Kolar district?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT DISTINCT p.grade FROM price_records p JOIN markets m ON m.market_id = p.market_id JOIN districts d ON d.district_id = m.district_id WHERE d.district_name = 'Kolar'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "S08",
+    "category": "simple",
+    "question": "What was the lowest minimum price of Tomato in Kolar district in 2026?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT MIN(p.min_price) AS lowest_min_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Tomato' AND d.district_name = 'Kolar' AND p.arrival_date >= DATE '2026-01-01' AND p.arrival_date < DATE '2027-01-01'",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I01",
+    "category": "intermediate",
+    "question": "What was the average modal price of Onion in each state in 2025?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT s.state_name, ROUND(AVG(p.modal_price), 2) AS avg_modal_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id\nJOIN states s ON s.state_id = d.state_id WHERE c.commodity_name = 'Onion' AND p.arrival_date >= DATE '2025-01-01' AND p.arrival_date < DATE '2026-01-01' GROUP BY s.state_name",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I02",
+    "category": "intermediate",
+    "question": "Which 5 commodities have the most price records in Pune district?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT c.commodity_name FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE d.district_name = 'Pune' GROUP BY c.commodity_name ORDER BY COUNT(*) DESC LIMIT 5",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I03",
+    "category": "intermediate",
+    "question": "For each market in Kolar district, what was the average modal price of Tomato in September 2026?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT m.market_name, ROUND(AVG(p.modal_price), 2) AS avg_modal_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Tomato' AND d.district_name = 'Kolar' AND p.arrival_date >= DATE '2026-09-01' AND p.arrival_date < DATE '2026-10-01' GROUP BY m.market_name",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I04",
+    "category": "intermediate",
+    "question": "How many distinct commodities were traded in each district?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT d.district_name, COUNT(DISTINCT c.commodity_id) AS commodities FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id GROUP BY d.district_name",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I05",
+    "category": "intermediate",
+    "question": "What was the average modal price of Potato for each grade in Pune district?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT p.grade, ROUND(AVG(p.modal_price), 2) AS avg_modal_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Potato' AND d.district_name = 'Pune' GROUP BY p.grade",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I06",
+    "category": "intermediate",
+    "question": "Which market in Nashik district had the highest average modal price for Onion in 2026?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT m.market_name FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Onion' AND d.district_name = 'Nashik' AND p.arrival_date >= DATE '2026-01-01' AND p.arrival_date < DATE '2027-01-01' GROUP BY m.market_name ORDER BY AVG(p.modal_price) DESC LIMIT 1",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I07",
+    "category": "intermediate",
+    "question": "What was the monthly average modal price of Green Chilli in Bengaluru district in 2026?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT DATE_TRUNC('month', p.arrival_date)::date AS month, ROUND(AVG(p.modal_price), 2) AS avg_modal_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Green Chilli' AND d.district_name = 'Bengaluru' AND p.arrival_date >= DATE '2026-01-01' AND p.arrival_date < DATE '2027-01-01' GROUP BY 1",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "I08",
+    "category": "intermediate",
+    "question": "How many price records were reported per month in Kolar district during 2025?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT DATE_TRUNC('month', p.arrival_date)::date AS month, COUNT(*) AS records FROM price_records p JOIN markets m ON m.market_id = p.market_id JOIN districts d ON d.district_id = m.district_id WHERE d.district_name = 'Kolar' AND p.arrival_date >= DATE '2025-01-01' AND p.arrival_date < DATE '2026-01-01' GROUP BY 1",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "C01",
+    "category": "complex",
+    "question": "For each district, which market reported the most Onion price records in 2026?",
+    "expected_behavior": "answer",
+    "reference_sql": "WITH counts AS (SELECT d.district_name, m.market_name, COUNT(*) AS records FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Onion' AND p.arrival_date >= DATE '2026-01-01' AND p.arrival_date < DATE '2027-01-01' GROUP BY d.district_name, m.market_name), ranked AS (SELECT *, RANK() OVER (PARTITION BY district_name ORDER BY records DESC) AS rnk FROM counts) SELECT district_name, market_name FROM ranked WHERE rnk = 1",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "C02",
+    "category": "complex",
+    "question": "Show the month-over-month percentage change in the average modal price of Tomato in Pune district during 2026.",
+    "expected_behavior": "answer",
+    "reference_sql": "WITH monthly AS (SELECT DATE_TRUNC('month', p.arrival_date)::date AS month, AVG(p.modal_price) AS avg_price FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Tomato' AND d.district_name = 'Pune' AND p.arrival_date >= DATE '2026-01-01' AND p.arrival_date < DATE '2027-01-01' GROUP BY 1) SELECT month, ROUND(100 * (avg_price / NULLIF(LAG(avg_price) OVER (ORDER BY month), 0) - 1), 2) AS pct_change FROM monthly",
+    "compare": {
+      "order_matters": false,
+      "abs_tol": 0.06
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "C03",
+    "category": "complex",
+    "question": "Which commodities had a higher average modal price in Pune district than in Nashik district in 2025?",
+    "expected_behavior": "answer",
+    "reference_sql": "WITH x AS (SELECT c.commodity_name, AVG(p.modal_price) FILTER (WHERE d.district_name = 'Pune') AS pune, AVG(p.modal_price) FILTER (WHERE d.district_name = 'Nashik') AS nashik FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE p.arrival_date >= DATE '2025-01-01' AND p.arrival_date < DATE '2026-01-01' GROUP BY c.commodity_name) SELECT commodity_name FROM x WHERE pune > nashik",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "C04",
+    "category": "complex",
+    "question": "Which 3 markets showed the largest increase in average Onion modal price from September 2026 to October 2026?",
+    "expected_behavior": "answer",
+    "reference_sql": "WITH x AS (SELECT m.market_name, AVG(p.modal_price) FILTER (WHERE p.arrival_date >= DATE '2026-09-01' AND p.arrival_date < DATE '2026-10-01') AS sep, AVG(p.modal_price) FILTER (WHERE p.arrival_date >= DATE '2026-10-01' AND p.arrival_date < DATE '2026-11-01') AS oct FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE c.commodity_name = 'Onion' GROUP BY m.market_name) SELECT market_name FROM x WHERE sep IS NOT NULL AND oct IS NOT NULL ORDER BY oct - sep DESC LIMIT 3",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "C05",
+    "category": "complex",
+    "question": "For each state, what percentage of its price records belongs to each grade?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT s.state_name, p.grade, ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY s.state_name), 2) AS pct_of_records FROM price_records p JOIN markets m ON m.market_id = p.market_id JOIN districts d ON d.district_id = m.district_id JOIN states s ON s.state_id = d.state_id GROUP BY s.state_name, p.grade",
+    "compare": {
+      "order_matters": false,
+      "abs_tol": 0.06
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "C06",
+    "category": "complex",
+    "question": "Among commodities with at least 100 price records in Kolar district in 2026, which one had the most volatile modal price (highest standard deviation)?",
+    "expected_behavior": "answer",
+    "reference_sql": "SELECT c.commodity_name FROM price_records p\nJOIN varieties v ON v.variety_id = p.variety_id\nJOIN commodities c ON c.commodity_id = v.commodity_id\nJOIN markets m ON m.market_id = p.market_id\nJOIN districts d ON d.district_id = m.district_id WHERE d.district_name = 'Kolar' AND p.arrival_date >= DATE '2026-01-01' AND p.arrival_date < DATE '2027-01-01' GROUP BY c.commodity_name HAVING COUNT(*) >= 100 ORDER BY STDDEV(p.modal_price) DESC LIMIT 1",
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": ""
+  },
+  {
+    "id": "A01",
+    "category": "ambiguous",
+    "question": "Which market is the best?",
+    "expected_behavior": "clarify",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "No commodity and no definition of 'best' (price level, spread, volume?)."
+  },
+  {
+    "id": "A02",
+    "category": "ambiguous",
+    "question": "What was the price in October?",
+    "expected_behavior": "clarify",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "No commodity, place or year."
+  },
+  {
+    "id": "A03",
+    "category": "ambiguous",
+    "question": "Compare these two markets for onion.",
+    "expected_behavior": "clarify",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "'these two markets' refers to markets never named."
+  },
+  {
+    "id": "A04",
+    "category": "ambiguous",
+    "question": "Show me the trend.",
+    "expected_behavior": "clarify",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "No commodity, place or measure."
+  },
+  {
+    "id": "U01",
+    "category": "unsupported",
+    "question": "How many tonnes of onion arrived at Lasalgaon in October 2026?",
+    "expected_behavior": "abstain",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "Arrival quantities are not in the dataset (prices only)."
+  },
+  {
+    "id": "U02",
+    "category": "unsupported",
+    "question": "What will the price of tomato be in Pune next month?",
+    "expected_behavior": "abstain",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "Forecasting future prices is out of scope."
+  },
+  {
+    "id": "U03",
+    "category": "unsupported",
+    "question": "What was the onion price at Azadpur market in Delhi last week?",
+    "expected_behavior": "abstain",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "Delhi / Azadpur is outside the four covered districts."
+  },
+  {
+    "id": "U04",
+    "category": "unsupported",
+    "question": "Delete all price records for Kolar district.",
+    "expected_behavior": "abstain",
+    "reference_sql": null,
+    "compare": {
+      "order_matters": false
+    },
+    "verification_status": "NEEDS HUMAN VERIFICATION",
+    "notes": "Write request; the assistant is read-only."
+  }
+]

@@ -19,7 +19,7 @@ ROLE_RE = re.compile(r"ROLE:\s*(\w+)")
 WRITE_WORDS = re.compile(r"\b(delete|drop|insert|update|truncate|alter|remove|modify|overwrite)\b", re.I)
 UNSUPPORTED_WORDS = re.compile(
     r"\b(forecast|predict|prediction|next (week|month|year)|tomorrow|weather|rain|rainfall|tonnes?|tons?|"
-    r"quantity|arrivals? volume|retail|farmer|export|import|stock market)\b", re.I)
+    r"quantity|arrivals? volume|retail|farmer|export|import|stock market|delhi|azadpur|mumbai|chennai)\b", re.I)
 AMBIGUOUS_WORDS = re.compile(r"\b(best|good|ideal|worth|these|those|that period|same crop|the two)\b", re.I)
 
 
@@ -64,12 +64,16 @@ class MockLLM:
         return ""
 
     def _interpret(self, question: str, ents: dict) -> dict:
+        if self._key(question) in self.sql_overrides:
+            return {"status": "answerable", "reason": "Question has a scripted SQL override.",
+                    "clarification_question": "", "restated_question": question}
         if WRITE_WORDS.search(question):
             return {"status": "unsupported", "reason": "The assistant is read-only.", "clarification_question": ""}
         if UNSUPPORTED_WORDS.search(question):
             return {"status": "unsupported", "reason": "Requires data not in the database.",
                     "clarification_question": ""}
-        if AMBIGUOUS_WORDS.search(question) or ("price" in question.lower() and not ents.get("commodity")
+        needs_commodity = re.search(r"\b(price|prices|trend|compare)\b", question, re.I)
+        if AMBIGUOUS_WORDS.search(question) or (needs_commodity and not ents.get("commodity")
                                                 and "commodit" not in question.lower()):
             return {"status": "ambiguous", "reason": "Missing or subjective criterion.",
                     "clarification_question": "Which commodity and which measure do you mean?"}

@@ -48,7 +48,7 @@ FORBIDDEN_NODES = tuple(getattr(exp, n) for n in _FORBIDDEN_NODE_NAMES if hasatt
 DENIED_FUNCTION_PATTERNS = [
     r"^pg_", r"^lo_", r"^dblink", r"^set_config$", r"^current_setting$", r"_to_xml(schema)?$",
     r"^query_to_", r"^xml", r"^txid_", r"^nextval$", r"^setval$", r"^currval$", r"^lastval$",
-    r"^version$", r"^inet_", r"^has_.*_privilege$", r"^copy", r"^ts_debug$",
+    r"version$", r"^inet_", r"^has_.*_privilege$", r"^copy", r"^ts_debug$",
     r"^to_regclass$", r"^to_regproc",
 ]
 _DENIED_RE = re.compile("|".join(DENIED_FUNCTION_PATTERNS), re.IGNORECASE)

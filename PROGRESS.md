@@ -13,8 +13,8 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 | 5 | Security layer: SQLGlot validator, read-only executor, timeouts, row limits | done |
 | 6 | ChromaDB retrieval of schema docs + reference examples | done |
 | 7 | LangGraph agent (8 nodes), Ollama + deterministic mock LLM | done |
-| 8 | Streamlit app with Plotly charts, history, status | pending |
-| 9 | Pytest suite | pending |
+| 8 | Streamlit app with Plotly charts, history, status | done |
+| 9 | Pytest suite | done |
 | 10 | 30-question benchmark + evaluation runner, real run against Ollama | pending |
 | 11 | Documentation (README, ARCHITECTURE, PROJECT_EXPLANATION, INTERVIEW_PREPARATION, IMPLEMENTATION_REPORT) | pending |
 | 12 | Create private GitHub repo `agmarknet-text-to-sql-agent` and push | pending |
@@ -48,3 +48,6 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
   Smoke test against Ollama qwen2.5-coder:7b: 3 answerable questions correct on attempt 1, ambiguous -> clarification,
   forecast -> unsupported. ~15-20 s per answered question. Explanation numbers are checked against the result.
   Next: phase 8 Streamlit app.
+- Phases 8-9 done: `app.py` (verified via streamlit AppTest with Ollama: answered, chart, SQL shown).
+  168 pytest tests pass (`tests/`), PostgreSQL tests use throw-away DB `agmarknet_test` + role `agmarknet_test_reader`
+  with SYNTHETIC data (`src/text2sql/data/synthetic.py`). Next: phase 10 Ollama benchmark run + docs.

@@ -343,12 +343,15 @@ def clean(raw: pd.DataFrame, market_aliases: pd.DataFrame, commodity_aliases: pd
     groups = df[in_group]
     # A group is an "exact duplicate" group if all rows share one price triple;
     # otherwise it is a conflict (first occurrence kept, every row logged).
-    group_ids = groups.groupby(DEDUP_KEY, sort=False).ngroup()
-    price_sig = groups[["min_price", "max_price", "modal_price"]].astype(str).agg("|".join, axis=1)
-    distinct_sigs = price_sig.groupby(group_ids).transform("nunique")
-    conflict_rows = groups[distinct_sigs > 1].copy()
-    conflict_rows["group_id"] = group_ids[distinct_sigs > 1]
-    conflict_rows["kept"] = ~conflict_rows.duplicated(DEDUP_KEY, keep="first")
+    if len(groups):
+        group_ids = groups.groupby(DEDUP_KEY, sort=False).ngroup()
+        price_sig = groups[["min_price", "max_price", "modal_price"]].astype(str).agg("|".join, axis=1)
+        distinct_sigs = price_sig.groupby(group_ids).transform("nunique")
+        conflict_rows = groups[distinct_sigs > 1].copy()
+        conflict_rows["group_id"] = group_ids[distinct_sigs > 1]
+        conflict_rows["kept"] = ~conflict_rows.duplicated(DEDUP_KEY, keep="first")
+    else:
+        conflict_rows = groups.assign(group_id=pd.Series(dtype=int), kept=pd.Series(dtype=bool))
 
     first = ~df.duplicated(DEDUP_KEY, keep="first")
     dropped = df[~first]
