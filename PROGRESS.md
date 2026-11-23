@@ -8,7 +8,7 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 | 0 | Workspace inspection, git init, venv, PROGRESS.md | done |
 | 1 | Data profiling of all 4 raw CSVs → data quality report (profile section) | done |
 | 2 | Cleaning pipeline + `data/reference/market_aliases.csv` + data quality report | done |
-| 3 | PostgreSQL schema (6 tables), read-only role, init + load scripts, ER diagram | pending |
+| 3 | PostgreSQL schema (6 tables), read-only role, init + load scripts, ER diagram | done |
 | 4 | Manual SQL reference queries (≥10, NEEDS HUMAN VERIFICATION) | pending |
 | 5 | Security layer: SQLGlot validator, read-only executor, timeouts, row limits | pending |
 | 6 | ChromaDB retrieval of schema docs + reference examples | pending |
@@ -32,3 +32,7 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
   (435 rows dropped, all logged). 171 raw market names -> 73 canonical; 12 canonical groups flagged `needs_review`.
   Grades observed: 8 values (not only Local/FAQ/Non-FAQ). Report: `data/quality/DATA_QUALITY_REPORT.md`.
   Next: phase 3 (schema, roles, loader).
+- Phase 3 done: `scripts/init_db.py` (db `agmarknet`, schema, role `agmarknet_reader`), `scripts/load_data.py`
+  (COPY, 143,980 price_records). psql checks: role cannot INSERT/CREATE even with `BEGIN READ WRITE`; pg_read_file denied.
+  Note: Postgres.app pg_hba uses `trust` locally, so passwords are not checked (privileges still enforced).
+  Next: phase 4 reference queries.
