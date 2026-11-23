@@ -11,7 +11,7 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 | 3 | PostgreSQL schema (6 tables), read-only role, init + load scripts, ER diagram | done |
 | 4 | Manual SQL reference queries (≥10, NEEDS HUMAN VERIFICATION) | done |
 | 5 | Security layer: SQLGlot validator, read-only executor, timeouts, row limits | done |
-| 6 | ChromaDB retrieval of schema docs + reference examples | pending |
+| 6 | ChromaDB retrieval of schema docs + reference examples | done |
 | 7 | LangGraph agent (8 nodes), Ollama + deterministic mock LLM | pending |
 | 8 | Streamlit app with Plotly charts, history, status | pending |
 | 9 | Pytest suite | pending |
@@ -40,3 +40,6 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
   read-only role). `security/validator.py` (SQLGlot allow-list) + `db/executor.py` (role verification refuses superuser,
   BEGIN READ ONLY, SET LOCAL statement_timeout, row cap). Timeout verified (cross join cancelled, SQLSTATE 57014).
   Next: phase 6 ChromaDB retrieval.
+- Phase 6 done: `retrieval/knowledge.py` (pinned schema map + 16 retrievable docs + live coverage doc),
+  `retrieval/store.py` (ChromaDB, default ONNX MiniLM or offline hash embeddings), `retrieval/entities.py`
+  (entity linker over DB vocabulary, synonyms + fuzzy), `scripts/build_index.py`. Next: phase 7 agent.
