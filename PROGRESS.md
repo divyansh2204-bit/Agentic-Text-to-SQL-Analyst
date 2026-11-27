@@ -17,7 +17,7 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
 | 9 | Pytest suite | done |
 | 10 | 30-question benchmark + evaluation runner, real run against Ollama | done |
 | 11 | Documentation (README, ARCHITECTURE, PROJECT_EXPLANATION, INTERVIEW_PREPARATION, IMPLEMENTATION_REPORT) | done |
-| 12 | Create private GitHub repo `agmarknet-text-to-sql-agent` and push | done |
+| 12 | Create private GitHub repo `Agentic-Text-to-SQL-Analyst` and push | done |
 
 ## Environment (verified 2026-11-24)
 - Python 3.12.16 (`/opt/homebrew/bin/python3.12`), venv at `.venv`
@@ -53,7 +53,7 @@ Resume file for the Agentic Text-to-SQL Analyst build. Updated after each phase.
   with SYNTHETIC data (`src/text2sql/data/synthetic.py`). Next: phase 10 Ollama benchmark run + docs.
 - Phases 10-11 done: benchmark run 1 (baseline) 17/22 answerable correct, 25/30 overall; run 2 (after interpreter
   clarification + column-location hint) 18/22, 26/30. Results in `evaluation/results/`. Docs + screenshots written.
-  Next: phase 12 — verify no secrets/data tracked, create private repo `agmarknet-text-to-sql-agent`, push.
+  Next: phase 12 — verify no secrets/data tracked, create private repo `Agentic-Text-to-SQL-Analyst`, push.
 - Phase 12 done: tracked-file check (`.env`, `.chroma`, `data/raw`, `.venv`) printed nothing; pushed to new private
-  repo https://github.com/divyansh2204-bit/agmarknet-text-to-sql-agent (branch main).
+  repo https://github.com/divyansh2204-bit/Agentic-Text-to-SQL-Analyst (branch main).
   Open items for the owner: verify reference queries/benchmark answers; decide the 12 `needs_review` market merges.
