@@ -1,24 +1,33 @@
-# Agentic Text-to-SQL Analyst: Agmarknet Commodity Prices
+# Agentic Text-to-SQL Analyst
 
-Ask questions about Indian wholesale agricultural prices in plain English. A LangGraph agent interprets the
-question, retrieves schema knowledge and example SQL from ChromaDB, writes PostgreSQL with a **local** LLM
-(Ollama, `qwen2.5-coder:7b`), validates it with SQLGlot, runs it with a **read-only** database role, repairs
-its own errors (at most 3 attempts) and answers with a table, a suitable Plotly chart and a short explanation.
-Ambiguous questions get a clarifying question; unsupported ones get a clear "this database can't answer that".
+A natural-language analytics application for exploring Agmarknet commodity prices across four Indian districts. Users ask questions in plain English and receive SQL queries, result tables, charts and short explanations.
 
-Data: real **Agmarknet Variety-wise Daily Market Prices** (data.gov.in) for Nashik and Pune (Maharashtra) and
-Bengaluru and Kolar (Karnataka), 01/01/2025 – 31/10/2026: 148,493 raw rows → 143,980 clean rows.
+The application uses LangGraph to coordinate question interpretation, context retrieval, SQL generation, validation and execution. It runs a local Qwen model through Ollama and queries PostgreSQL through a read-only database role.
 
-Screenshots (captured from the running app with real Ollama and PostgreSQL on 2026-11-24):
+The dataset contains **143,980 cleaned price records**. In the recorded 30-question benchmark, the application achieved **81.8% result-equivalence accuracy on 22 answerable questions** and **86.7% overall behaviour accuracy**. See [Evaluation](#evaluation) for the methodology and limitations.
 
-| Answered question with line chart and SQL | Ambiguous question → clarification |
+## Features
+
+- Converts natural-language questions into PostgreSQL queries using a local large language model (LLM).
+- Retrieves schema information and example SQL from ChromaDB, with entity linking to database names.
+- Validates generated SQL with SQLGlot and executes it through a read-only database role.
+- Attempts to correct failed queries, with a maximum of three attempts.
+- Returns result tables, CSV downloads, suitable Plotly charts and short explanations.
+- Requests clarification for ambiguous questions and identifies questions outside the dataset's scope.
+- Displays generated SQL, execution details, retry history and an agent trace.
+
+## Screenshots
+
+Captured from the running application with Ollama and PostgreSQL on 24 November 2026.
+
+| Answer with chart and SQL | Clarification for an ambiguous question |
 |---|---|
-| ![answer](docs/screenshots/answer_line_chart.png) | ![clarification](docs/screenshots/clarification.png) |
+| ![Query results with a line chart and generated SQL](docs/screenshots/answer_line_chart.png) | ![Clarification requested for an ambiguous question](docs/screenshots/clarification.png) |
 
-Note on the left screenshot: the LLM explanation says Nashik was "consistently higher across all months", but the
-chart shows Pune slightly higher in some spring months. The numbers it quotes are checked against the result; qualitative claims are not.
+The explanation in the left screenshot incorrectly describes Nashik prices as consistently higher; the chart shows exceptions. Generated summaries can contain inaccurate qualitative claims, even when quoted numbers pass the application's checks.
 
 ## Contents
+
 - [Architecture](#architecture)
 - [Setup](#setup)
 - [Getting the data](#getting-the-data)
@@ -27,27 +36,28 @@ chart shows Pune slightly higher in some spring months. The numbers it quotes ar
 - [Testing](#testing)
 - [Project structure](#project-structure)
 - [Limitations](#limitations)
-- Docs: [ARCHITECTURE](docs/ARCHITECTURE.md) · [PROJECT_EXPLANATION](docs/PROJECT_EXPLANATION.md) ·
-  [INTERVIEW_PREPARATION](docs/INTERVIEW_PREPARATION.md) · [IMPLEMENTATION_REPORT](docs/IMPLEMENTATION_REPORT.md) ·
-  [ER diagram](docs/ER_DIAGRAM.md) · [Data quality report](data/quality/DATA_QUALITY_REPORT.md)
+- [Documentation](#documentation)
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    I["Interpret question"] -->|Answerable| R["Retrieve schema and examples"]
+    I -->|Ambiguous or unsupported| O["Generate response"]
+    R --> G["Generate SQL"]
+    G --> V["Validate SQL"]
+    V -->|Valid| X["Execute read-only query"]
+    V -->|Invalid| E["Analyse error"]
+    X -->|Success| C["Check results"]
+    X -->|Error| E
+    C -->|Checks pass| O
+    C -->|Issue detected| E
+    E -->|Retry available| G
+    E -->|Attempts exhausted| O
 ```
-question ─► interpret_question ──(ambiguous / unsupported)──────────────────────────────┐
-                │  guardrails + LLM triage + entity linking                              │
-                ▼                                                                        │
-          retrieve_context  (ChromaDB: schema docs + hand-written SQL examples)          │
-                ▼                                                                        │
-          generate_sql ◄──────────── analyze_error ◄──┬── invalid SQL                    │
-                ▼                        │            ├── database error                 │
-          validate_sql (SQLGlot AST) ────┘            └── suspicious result              │
-                ▼                        (max 3 attempts, then stop)                     │
-          execute_sql (read-only role, READ ONLY txn, timeout, row cap)                 │
-                ▼                                                                        ▼
-          verify_results ─────────────────────────────────────────────────► generate_response
-                                                                    (table, chart or reason, explanation)
-```
+
+The workflow allows up to three SQL-generation attempts. Execution uses a read-only transaction, a timeout and a row limit. Result checks can flag issues but do not guarantee semantic correctness.
+
 
 | Component | Technology |
 |---|---|
@@ -62,9 +72,7 @@ question ─► interpret_question ──(ambiguous / unsupported)────�
 
 Schema (details: [docs/ER_DIAGRAM.md](docs/ER_DIAGRAM.md)):
 
-```
-states ─< districts ─< markets ─< price_records >─ varieties >─ commodities
-```
+The six tables connect states to districts, districts to markets, and markets to price records. Each price record references a variety, which belongs to a commodity.
 
 `price_records(arrival_date, market_id, variety_id, grade, min_price, max_price, modal_price)`, unique per
 (date, market, variety, grade). Variety names are not unique across commodities (`Other` appears under 111 commodities), so
@@ -73,12 +81,14 @@ varieties are keyed by `(commodity_id, variety_name)` and the commodity is reach
 ## Setup
 
 Prerequisites (tested on macOS, Apple Silicon, 16 GB RAM):
+
 - Python **3.12**
 - PostgreSQL (Postgres.app on `localhost:5432`; admin = your macOS user)
 - [Ollama](https://ollama.com) with the model pulled: `ollama pull qwen2.5-coder:7b` (about 4.7 GB)
 
 ```bash
-cd agentic-text-to-sql-analyst
+git clone https://github.com/divyansh2204-bit/Agentic-Text-to-SQL-Analyst.git
+cd Agentic-Text-to-SQL-Analyst
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -86,7 +96,7 @@ pip install -e .                    # makes `text2sql` importable (scripts also 
 cp .env.example .env                # optional: init_db.py creates .env and a read-only password if missing
 ```
 
-Then build everything (the raw CSVs must be in `data/raw/`, see the next section):
+Download the raw CSV files into `data/raw/` using [Getting the data](#getting-the-data), then prepare the database and retrieval index:
 
 ```bash
 python scripts/prepare_data.py      # profile + clean + de-duplicate → data/processed, data/quality report
@@ -100,8 +110,9 @@ The admin account is used **only** by `init_db.py` and `load_data.py`. Everythin
 
 ## Getting the data
 
-The raw files are **not** committed (`data/raw/` is git-ignored). Automatic download is not possible because
-data.gov.in requires a login. Manual procedure:
+The project uses **Agmarknet Variety-wise Daily Market Prices** for Nashik and Pune in Maharashtra and Bengaluru and Kolar in Karnataka, covering 1 January 2025 to 31 October 2026. Cleaning reduced 148,493 raw rows to 143,980 records.
+
+The raw files are **not** committed (`data/raw/` is git-ignored). The documented workflow uses manual downloads from data.gov.in after login:
 
 1. Open data.gov.in and find the dataset **"Variety-wise Daily Market Prices Data of Commodity"** (Agmarknet).
 2. Log in via **MeriPehchaan** (required for downloads).
@@ -116,8 +127,7 @@ Synthetic data is used **only** by the automated tests (`src/text2sql/data/synth
 such as "Rivertown") and is never loaded into the real database.
 
 **Data quality** ([full report](data/quality/DATA_QUALITY_REPORT.md)). Agmarknet renamed markets twice
-(`Nasik` → `Nasik APMC` → `APMC Nasik `). Several commodity codes have 2–3 spellings. There are 8 grade values,
-not 3. 17 rows have zero prices or Min ≤ Modal ≤ Max violations (quarantined). There are 4,061 exact duplicates and
+(`Nasik` → `Nasik APMC` → `APMC Nasik `). Several commodity codes have 2–3 spellings. The dataset contains 8 grade values. 17 rows have zero prices or Min ≤ Modal ≤ Max violations (quarantined). There are 4,061 exact duplicates and
 420 conflicting duplicate groups, all logged. Market merges are in a reviewable file,
 [`data/reference/market_aliases.csv`](data/reference/market_aliases.csv): 171 raw names → 73 canonical markets, 12 of
 them flagged `needs_review` and deliberately **not** merged.
@@ -130,6 +140,7 @@ streamlit run app.py                # http://localhost:8501
 ```
 
 The app has:
+
 - a natural-language input and clickable example questions;
 - status, attempt count (x / 3), row count and time;
 - generated SQL and executed SQL;
@@ -169,7 +180,7 @@ python scripts/run_evaluation.py --provider mock   # pipeline smoke test only
 
 Measured with `qwen2.5-coder:7b` on 2026-11-24:
 
-| Metric | Run 1 (baseline) | Run 2 (after 2 general fixes) |
+| Metric | Run 1 (baseline) | Run 2 (after prompt and error-hint updates) |
 |---|---|---|
 | Execution success rate (22 answerable) | 86.4% (19/22) | 90.9% (20/22) |
 | **Semantic accuracy** (result-equivalent) | **77.3% (17/22)** | **81.8% (18/22)** |
@@ -183,28 +194,22 @@ Measured with `qwen2.5-coder:7b` on 2026-11-24:
 | Overall behaviour accuracy (30) | 83.3% (25/30) | 86.7% (26/30) |
 | Mean latency per question | 11.3 s | 12.8 s |
 
-By category (run 2): simple 8/8, intermediate 7/8, complex 4/6, ambiguous 4/4, unsupported 4/4.
+By category (run 2): simple 8/8, intermediate 7/8, complex 3/6, ambiguous 4/4, unsupported 4/4.
 
-Remaining failures in run 2:
-- **I05** (avg potato price per grade): the model wrote `v.grade` (grade is on `price_records`) in all 3 attempts,
-  even though the run-2 retry hint states explicitly that `grade` belongs to `price_records` and should be written `p.grade`. The retry loop
-  terminated correctly but did not recover. Retry-assisted success was 0 in both runs, so with this 7B model the
-  feedback loop has not yet produced a measured accuracy gain.
-- **C01** (top market per district): `ORDER BY ... LIMIT 1` instead of a per-district ranking. Executable but wrong.
-- **C04** (largest Sep→Oct increase): `LAG` applied across markets instead of across months. Executable but wrong.
-- **C05** (grade share per state): wrongly classified as unsupported.
+Run 2 included an interpreter-prompt update and a column-location hint for database errors. These changes were informed by failures on the same benchmark; there is no held-out test set. Ollama used temperature 0 and seed 7.
 
-Changes between runs: (1) the interpreter prompt now says record-level questions (counts, dates, grades,
-shares) are answerable and that `arrival_date` is the report date (this fixed S04, not C05); (2) `undefined_column` errors
-now get a hint naming the table that owns the column. Both changes are general, but they were motivated by run-1
-failures on this same benchmark, and there is no held-out set, so run 2 is optimistic. Reference answers are
-NEEDS HUMAN VERIFICATION. Ollama ran with temperature 0 and seed 7.
+The remaining errors involved a wrong column reference, incorrect ranking and window logic, and an answerable question classified as unsupported. **Retry-assisted success was 0% in both runs**, so the retry mechanism has not demonstrated an accuracy improvement on this benchmark.
 
-Raw outputs: `evaluation/results/20261124_030900_ollama_qwen2.5-coder_7b.json` (run 1),
-`evaluation/results/20261124_031606_ollama_qwen2.5-coder_7b.json` (run 2), with Markdown summaries
-`run1_ollama_baseline.md` and `run2_ollama_after_fixes.md`. A mock run (`latest_mock.md`, 30/30) is a **pipeline
-smoke test only**: the mock is given the reference SQL, so it measures plumbing, not model quality.
+Reference queries have been executed but have not been independently validated. These results describe this small benchmark, rather than general performance on unseen questions.
 
+Detailed results:
+
+- [Baseline evaluation report](evaluation/results/run1_ollama_baseline.md)
+- [Evaluation after updates](evaluation/results/run2_ollama_after_fixes.md)
+- [Baseline raw results](evaluation/results/20261124_030900_ollama_qwen2.5-coder_7b.json)
+- [Raw results after updates](evaluation/results/20261124_031606_ollama_qwen2.5-coder_7b.json)
+
+The mock evaluation is a **pipeline smoke test only**. It receives the reference SQL, so its 30/30 result does not measure model quality.
 
 ## Testing
 
@@ -239,23 +244,24 @@ data/raw/                    real CSVs (not committed)
 scripts/                     prepare_data, init_db, load_data, build_index, run_evaluation
 evaluation/                  benchmark.json (30 questions), build_benchmark.py, results/
 tests/                       pytest suite
-docs/                        architecture, explanation, interview prep, implementation report, ER diagram
+docs/                        project documentation and screenshots
 ```
 
 ## Limitations
 
-- **Reference SQL and benchmark answers are "NEEDS HUMAN VERIFICATION".** They were hand-written and executed,
-  but not independently confirmed.
-- Small benchmark (30 items, no held-out split). The prompt fixes made after run 1 were informed by that same
-  benchmark.
-- A 7B local model makes semantic mistakes that the agent cannot detect (e.g. `LIMIT 1` instead of a per-group
-  ranking). Executable-but-wrong answers are possible and are counted as wrong in the evaluation.
-- LLM explanations are checked for invented **numbers** only; qualitative claims ("consistently higher") can still
-  be inaccurate. The table and chart are the source of truth.
-- About 15–30 s per answered question on an M-series laptop (three LLM calls).
-- 12 market groups are flagged `needs_review` and stay unmerged until a human decides (e.g. `Chandvad` / `Chandwad`).
-- Coverage is limited to 4 districts. Prices are Rs/quintal for crops and Rs/head for livestock, and the source has
-  no unit column. Arrival quantities are not in the dataset.
-- Postgres.app uses `trust` authentication on localhost, so the read-only password is not checked locally; privileges
-  are still enforced. Use password authentication for any shared deployment.
-- The first ChromaDB build downloads an ONNX embedding model (~80 MB) to `~/.cache/chroma`. `EMBEDDING_BACKEND=hash` works offline.
+- **Evaluation scope:** The 30-question benchmark has no held-out split, informed the prompt updates, and uses reference queries that have not been independently validated.
+- **SQL correctness:** A query can execute successfully and still answer the wrong question. Such results are counted as incorrect in the evaluation.
+- **Generated explanations:** Numeric checks do not establish that qualitative statements are correct. Tables and charts show the executed query's results, but those results may still reflect an incorrect query.
+- **Latency:** Answered questions typically take about 15–30 seconds on the documented M-series laptop setup. The benchmark mean includes questions that do not require SQL execution.
+- **Data coverage:** The dataset covers four districts and has no arrival quantities or explicit unit column. Prices are Rs/quintal for crops and Rs/head for livestock.
+- **Market names:** Twelve market groups remain flagged `needs_review` and unmerged pending review, including ambiguous aliases such as `Chandvad` / `Chandwad`.
+- **Local authentication:** The documented Postgres.app setup uses `trust` authentication on localhost. Database privileges remain enforced, but the password is not checked locally; shared deployments should use password authentication.
+- **Embedding download:** The first ChromaDB build downloads an ONNX embedding model of approximately 80 MB to `~/.cache/chroma`. `EMBEDDING_BACKEND=hash` is available for offline operation.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Project explanation](docs/PROJECT_EXPLANATION.md)
+- [Implementation report](docs/IMPLEMENTATION_REPORT.md)
+- [Database schema](docs/ER_DIAGRAM.md)
+- [Data quality report](data/quality/DATA_QUALITY_REPORT.md)
