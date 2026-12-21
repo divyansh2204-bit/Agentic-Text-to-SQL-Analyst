@@ -10,3 +10,4 @@ chroma_store/
 .DS_Store
 *.egg-info/
 .streamlit/secrets.toml
+evaluation/results/.groq_progress*.json
