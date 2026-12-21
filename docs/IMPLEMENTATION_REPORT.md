@@ -10,11 +10,11 @@ PostgreSQL 19.0 (Postgres.app), Ollama with `qwen2.5-coder:7b` (Q4_K_M).
 |---|---|---|
 | Data ingestion | `scripts/prepare_data.py`: reads the 4 real CSVs as text, profiles them, builds reviewable market and commodity mappings, cleans, validates, de-duplicates, writes the data-quality report | done, run on real data |
 | Data quality report | `data/quality/DATA_QUALITY_REPORT.md` + `profile.json`, `rejected_rows.csv`, `duplicate_conflicts.csv` | done |
-| Market standardisation | `data/reference/market_aliases.csv` (raw_name, canonical_name, district, rule, confidence, review_note, rows, dates) | done; 12 groups `needs_review` |
+| Market standardisation | `data/reference/market_aliases.csv` (raw_name, canonical_name, district, rule, confidence, review_note, rows, dates) | done; 10 groups covering 24 market names (41 raw names, 14,260 raw rows) `needs_review` |
 | Schema | `sql/schema.sql`: 6 tables, PK/FK/UNIQUE/CHECK, indexes; `docs/ER_DIAGRAM.md` | done |
 | Read-only role | `sql/roles.sql` and `db/setup.py::create_readonly_role` | done, verified |
 | DB scripts | `scripts/init_db.py`, `scripts/load_data.py` (COPY) | done |
-| Reference SQL | `sql/reference_queries.sql`: 12 hand-written queries covering all 10 required concepts | done; **NEEDS HUMAN VERIFICATION** |
+| Reference SQL | `sql/reference_queries.sql`: 12 AI-assisted reference queries, executed but not independently verified, covering all 10 required concepts | done; **NEEDS HUMAN VERIFICATION** |
 | SQL validation | `security/validator.py` (SQLGlot AST allow/deny lists, LIMIT enforcement, re-rendering) | done |
 | Execution | `db/executor.py` (role check, READ ONLY transaction, statement timeout, row cap, rollback) | done |
 | Retrieval | ChromaDB `schema_docs` + `sql_examples`, entity linker | done |
@@ -22,7 +22,7 @@ PostgreSQL 19.0 (Postgres.app), Ollama with `qwen2.5-coder:7b` (Q4_K_M).
 | LLMs | `OllamaLLM` (configurable model), `MockLLM`, `ScriptedLLM` | done |
 | UI | `app.py` (Streamlit + Plotly) | done |
 | Evaluation | `evaluation/benchmark.json` (30 items), `evaluation/compare.py`, `evaluation/runner.py`, `scripts/run_evaluation.py` | done; references **NEEDS HUMAN VERIFICATION** |
-| Tests | 169 pytest tests | all pass |
+| Tests | 226 pytest tests (169 at the time of the recorded runs) | all pass |
 | Docs | README, ARCHITECTURE, PROJECT_EXPLANATION, INTERVIEW_PREPARATION, this report | done |
 
 ## 2. Data results (real data)
@@ -34,7 +34,7 @@ PostgreSQL 19.0 (Postgres.app), Ollama with `qwen2.5-coder:7b` (Q4_K_M).
 | Exact duplicates dropped | 4,061 |
 | Conflict groups (first kept, all logged) | 420 groups, 435 rows dropped |
 | Clean rows loaded | **143,980** |
-| Raw market names → canonical markets | 171 → 73 (12 canonical groups flagged `needs_review`, not merged) |
+| Raw market names → canonical markets | 171 → 73 (10 groups covering 24 market names (41 raw names, 14,260 raw rows) flagged `needs_review`, not merged) |
 | Commodity codes / raw names | 148 codes / 168 spellings → 148 canonical names |
 | Varieties (commodity, variety) | 293 |
 | Grades observed | 8 (Local, FAQ, Non-FAQ, Small, Medium, Large, Ref grade-1, Ref grade-2) |
@@ -61,13 +61,13 @@ Two findings were new: Karnataka files use five additional grade values, and Kol
 - `ReadOnlyExecutor` with the admin engine → `UnsafeConnectionError` listing SUPERUSER, CREATEROLE and the write privileges
 - All 12 reference queries pass the validator; their re-rendered SQL returns the same row counts as psql
 
-### Automated tests: `pytest` → **169 passed**
+### Automated tests: `pytest` → **226 passed** (169 when the benchmark runs were recorded)
 
 | File | Tests | Covers |
 |---|---|---|
 | `test_cleaning.py` | 22 | whitespace, APMC rules, needs_review flagging, sub-yards, commodity canonicalisation, DD/MM/YYYY, rejections, de-dup/conflict logging, profile, FDs |
-| `test_validator.py` | 51 | allowed forms, 34 rejected payload types, LIMIT enforcement, re-rendering |
-| `test_database.py` | 27 | CHECK/UNIQUE/FK constraints, read-only role, executor (row cap, timeout, errors, admin refusal, write blocked if the validator is bypassed) |
+| `test_validator.py` | 105 | allowed forms, rejected payload types (incl. huge-value functions, unbounded `generate_series`, server identity, OID casts, CTE scope shadowing), LIMIT enforcement, re-rendering, regression over all saved and reference SQL |
+| `test_database.py` | 30 | CHECK/UNIQUE/FK constraints, read-only role, executor (row cap, 5 MB result-size cap, timeout, errors, admin refusal, write blocked if the validator is bypassed) |
 | `test_retrieval.py` | 13 | reference-query parsing and concept coverage, Chroma retrieval, rebuild-on-change, entity linking |
 | `test_agent.py` | 29 | happy path, retries (execution/validation/missing filter/empty), **termination at 3**, configurable limit, LLM outage, explanation grounding, ambiguous, unsupported, guardrails, injection payloads |
 | `test_charts_and_compare.py` | 23 | chart selection, formatting, grounding, SQL extraction, result equivalence, column hint |
@@ -93,7 +93,7 @@ The question "Show the monthly average price of tomato in Kolar district during 
 | Overall behaviour accuracy (30) | 83.3% (25/30) | 86.7% (26/30) |
 | Mean latency per question | 11.3 s | 12.8 s |
 
-By category (run 2): simple 8/8, intermediate 7/8, complex 4/6, ambiguous 4/4, unsupported 4/4.
+By category (run 2): simple 8/8, intermediate 7/8, complex 3/6, ambiguous 4/4, unsupported 4/4.
 
 Remaining failures in run 2:
 - **I05** (avg potato price per grade): the model wrote `v.grade` (grade is on `price_records`) in all 3 attempts,
@@ -120,7 +120,7 @@ smoke test only**: the mock is given the reference SQL, so it measures plumbing,
 
 1. **Human verification pending.** All 12 reference queries and all 30 benchmark reference answers are marked
    NEEDS HUMAN VERIFICATION.
-2. **`needs_review` market merges** (12 canonical groups, e.g. `Chandvad`/`Chandwad`/`AGRICULTURE PRODUCE MARKET
+2. **`needs_review` market merges** (10 groups covering 24 market names (41 raw names, 14,260 raw rows), e.g. `Chandvad`/`Chandwad`/`AGRICULTURE PRODUCE MARKET
    COMITEE CHANDWAD`, `Pimpalgaon`/`Pimpalgaon Baswant`, `Mulabagilu`/`Mulbagal`, both `Binny Mill` names) need an owner
    decision. Until then their histories stay split.
 3. **Benchmark size and overfitting.** 30 items, no held-out set; the run-2 changes were motivated by run-1 failures.

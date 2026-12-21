@@ -1,6 +1,6 @@
 """Source of truth for the 30-question benchmark -> writes evaluation/benchmark.json.
 
-Every reference answer is "NEEDS HUMAN VERIFICATION": hand-written SQL that was
+Every reference answer is "NEEDS HUMAN VERIFICATION": AI-assisted SQL that was
 executed against the loaded database but has not been confirmed by the owner.
 Reference SQL selects only the ESSENTIAL answer columns; a prediction may
 return extra columns but must contain all reference values (see

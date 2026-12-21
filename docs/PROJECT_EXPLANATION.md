@@ -97,7 +97,7 @@ Open `src/text2sql/agent/graph.py`. The workflow is a graph of eight steps ("nod
    This step also runs the **entity linker**, which spots database names in your question. If you type
    "cucumber" it finds the official name `Cucumbar(Kheera)`; if you type "Nasik" it finds district `Nashik`.
 2. **retrieve_context.** Searches ChromaDB for (a) the schema documents and business rules most related to the
-   question and (b) the most similar hand-written example queries. This is **retrieval-augmented
+   question and (b) the most similar example queries (AI-assisted, executed but not independently verified). This is **retrieval-augmented
    generation (RAG)**: we give the model relevant notes instead of hoping it remembers everything.
 3. **generate_sql.** Sends the model the schema map, the retrieved notes, the recognised names, the
    examples, and any errors from earlier attempts. The model replies with one SQL query.
@@ -135,13 +135,13 @@ The administrator account is used only by the setup scripts that create and load
 
 ## 7. How we know it works
 
-* **Tests** (`tests/`, 169 tests) cover cleaning, constraints, the validator, injection attempts,
+* **Tests** (`tests/`, 226 tests) cover cleaning, constraints, the validator, injection attempts,
   retry termination, execution, retrieval, charts, the UI and the evaluation code. Tests use a separate
   throw-away database filled with **synthetic** data (clearly fake names like "Rivertown"), so they never
   touch the real data.
 * **The benchmark** (`evaluation/benchmark.json`) has 30 questions: 22 answerable at three difficulty levels,
   4 ambiguous and 4 unsupported. For answerable ones we compare the agent's **result table** with the table
-  produced by a hand-written reference query. We don't compare SQL text, because two different queries can be equally correct.
+  produced by an AI-assisted reference query (executed, not independently verified). We don't compare SQL text, because two different queries can be equally correct.
   A query that runs but gives different numbers counts as **wrong**.
 * The reference queries and reference answers are marked **NEEDS HUMAN VERIFICATION**: they were
   written and executed carefully, but nobody has independently confirmed them yet.

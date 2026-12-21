@@ -1,4 +1,4 @@
-"""Parser for the hand-written reference queries in sql/reference_queries.sql."""
+"""Parser for the AI-assisted reference queries in sql/reference_queries.sql."""
 from __future__ import annotations
 
 import re

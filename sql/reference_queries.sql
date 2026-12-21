@@ -1,9 +1,10 @@
 -- =====================================================================
--- Manual analytical reference queries (hand-written, NOT model-generated).
+-- AI-assisted reference queries, executed but not independently verified.
 --
 -- STATUS: every query below is "NEEDS HUMAN VERIFICATION". They were written
--- by hand and executed successfully against the loaded database, but their
--- results have not yet been confirmed by the project owner.
+-- with AI assistance during development and executed successfully against the
+-- loaded database, but their results have not yet been confirmed by the
+-- project owner.
 --
 -- Used for: (a) few-shot examples retrieved from ChromaDB,
 --           (b) documentation of the schema's join paths.

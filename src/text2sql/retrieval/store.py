@@ -2,7 +2,7 @@
 
 Two collections:
 * ``schema_docs``  - KnowledgeDoc texts (tables, business rules, coverage)
-* ``sql_examples`` - hand-written reference queries (sql/reference_queries.sql),
+* ``sql_examples`` - AI-assisted reference queries (sql/reference_queries.sql),
                      embedded by question + title + concepts.
 
 The index is rebuilt automatically when the source documents change

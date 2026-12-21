@@ -68,7 +68,7 @@ The workflow allows up to three SQL-generation attempts. Execution uses a read-o
 | Retrieval | ChromaDB (ONNX all-MiniLM-L6-v2 embeddings) + entity linker over the DB vocabulary |
 | SQL safety | SQLGlot AST validation + DB role + executor checks |
 | UI | Streamlit + Plotly |
-| Tests | pytest (169 tests) |
+| Tests | pytest (226 tests) |
 
 Schema (details: [docs/ER_DIAGRAM.md](docs/ER_DIAGRAM.md)):
 
@@ -129,8 +129,8 @@ such as "Rivertown") and is never loaded into the real database.
 **Data quality** ([full report](data/quality/DATA_QUALITY_REPORT.md)). Agmarknet renamed markets twice
 (`Nasik` → `Nasik APMC` → `APMC Nasik `). Several commodity codes have 2–3 spellings. The dataset contains 8 grade values. 17 rows have zero prices or Min ≤ Modal ≤ Max violations (quarantined). There are 4,061 exact duplicates and
 420 conflicting duplicate groups, all logged. Market merges are in a reviewable file,
-[`data/reference/market_aliases.csv`](data/reference/market_aliases.csv): 171 raw names → 73 canonical markets, 12 of
-them flagged `needs_review` and deliberately **not** merged.
+[`data/reference/market_aliases.csv`](data/reference/market_aliases.csv): 171 raw names → 73 canonical markets. Possible
+duplicates are flagged `needs_review` and deliberately **not** merged: 10 groups covering 24 market names (41 raw names, 14,260 raw rows).
 
 ## Usage
 
@@ -200,7 +200,7 @@ Run 2 included an interpreter-prompt update and a column-location hint for datab
 
 The remaining errors involved a wrong column reference, incorrect ranking and window logic, and an answerable question classified as unsupported. **Retry-assisted success was 0% in both runs**, so the retry mechanism has not demonstrated an accuracy improvement on this benchmark.
 
-Reference queries have been executed but have not been independently validated. These results describe this small benchmark, rather than general performance on unseen questions.
+The 12 example queries in `sql/reference_queries.sql` are AI-assisted reference queries, executed but not independently verified; the 22 benchmark reference queries have the same status. These results describe this small benchmark, rather than general performance on unseen questions.
 
 Detailed results:
 
@@ -214,7 +214,7 @@ The mock evaluation is a **pipeline smoke test only**. It receives the reference
 ## Testing
 
 ```bash
-pytest                    # 169 tests
+pytest                    # 226 tests
 ```
 
 PostgreSQL tests create and drop a separate database `agmarknet_test` and role `agmarknet_test_reader` filled with
@@ -237,7 +237,7 @@ src/text2sql/
   agent/                     graph.py (LangGraph), state.py, prompts.py
   presentation/charts.py     chart selection + Plotly
   evaluation/                compare.py (result equivalence), runner.py (metrics)
-sql/                         schema.sql, roles.sql, reference_queries.sql (12 hand-written queries)
+sql/                         schema.sql, roles.sql, reference_queries.sql (12 AI-assisted reference queries)
 data/reference/              market_aliases.csv, commodity_aliases.csv (reviewable mappings)
 data/quality/                DATA_QUALITY_REPORT.md, profile.json, rejected_rows.csv, duplicate_conflicts.csv
 data/raw/                    real CSVs (not committed)
@@ -254,7 +254,7 @@ docs/                        project documentation and screenshots
 - **Generated explanations:** Numeric checks do not establish that qualitative statements are correct. Tables and charts show the executed query's results, but those results may still reflect an incorrect query.
 - **Latency:** Answered questions typically take about 15–30 seconds on the documented M-series laptop setup. The benchmark mean includes questions that do not require SQL execution.
 - **Data coverage:** The dataset covers four districts and has no arrival quantities or explicit unit column. Prices are Rs/quintal for crops and Rs/head for livestock.
-- **Market names:** Twelve market groups remain flagged `needs_review` and unmerged pending review, including ambiguous aliases such as `Chandvad` / `Chandwad`.
+- **Market names:** 10 groups covering 24 market names (41 raw names, 14,260 raw rows) remain flagged `needs_review` and unmerged pending review, including ambiguous aliases such as `Chandvad` / `Chandwad`.
 - **Local authentication:** The documented Postgres.app setup uses `trust` authentication on localhost. Database privileges remain enforced, but the password is not checked locally; shared deployments should use password authentication.
 - **Embedding download:** The first ChromaDB build downloads an ONNX embedding model of approximately 80 MB to `~/.cache/chroma`. `EMBEDDING_BACKEND=hash` is available for offline operation.
 

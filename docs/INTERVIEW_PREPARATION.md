@@ -8,7 +8,7 @@ results in this repository. Where something was *not* done or measured, the answ
 ### 1. Give a 60-second overview of the project.
 It is a text-to-SQL agent for Agmarknet wholesale commodity prices. Real CSVs for four districts (148,493 rows) are
 profiled, cleaned and loaded into a six-table PostgreSQL schema. A LangGraph workflow with eight nodes does the rest:
-it interprets the question (answerable, ambiguous or unsupported), retrieves schema docs and hand-written example
+it interprets the question (answerable, ambiguous or unsupported), retrieves schema docs and AI-assisted example
 SQL from ChromaDB, generates SQL with a local Ollama model (`qwen2.5-coder:7b`), validates it with SQLGlot, executes it
 with a read-only role, verifies the result, and retries with targeted error feedback (at most 3 attempts). A Streamlit UI shows
 the SQL, table, chart, retries and history. A 30-question benchmark measures result-level correctness.
@@ -52,7 +52,7 @@ whitespace, and an `APMC` prefix or suffix (`Nasik`, `Nasik APMC`, `APMC Nasik `
 possible same-market pairs with different wording, such as `Chandvad` / `Chandwad` and `Pimpalgaon` /
 `Pimpalgaon Baswant`. Those get `confidence=needs_review` and stay unmerged. Generic words (krushi, bazar, district
 names) are ignored so the flags are not dominated by noise. Sub-yards such as `Pune(Moshi)` are kept distinct.
-171 raw names became 73 canonical markets, 12 of which are flagged for review.
+171 raw names became 73 canonical markets; 10 groups covering 24 market names (41 raw names, 14,260 raw rows) are flagged for review.
 
 ### 8. How were duplicates handled?
 The natural key after standardisation is (date, state, district, market, commodity_code, variety, grade). Exact
@@ -90,7 +90,7 @@ The app and agent only build `readonly_engine`. In addition, `ReadOnlyExecutor.v
 `test_executor_refuses_admin_connection` passes the admin engine and expects the refusal.
 
 ### 14. What is ChromaDB used for, and why pin part of the schema?
-Two collections: schema and business-rule docs, and the 12 hand-written reference queries (few-shot examples). The
+Two collections: schema and business-rule docs, and the 12 AI-assisted reference queries, executed but not independently verified (few-shot examples). The
 compact join map of all six tables is always in the prompt, because the schema is small and omitting a table
 guarantees a broken query. Retrieval selects the *details* (price semantics, date handling, disambiguation rules) and
 the most similar examples. The index is rebuilt automatically when a content fingerprint changes.
