@@ -3,7 +3,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, ProgrammingError, InternalError, DBAPIError
 
-from text2sql.db.executor import ReadOnlyExecutor, UnsafeConnectionError
+from text2sql.db.executor import RESULT_TOO_LARGE, ReadOnlyExecutor, UnsafeConnectionError
 from text2sql.security.validator import validate_sql
 
 pytestmark = pytest.mark.postgres
@@ -160,3 +160,28 @@ def test_executor_write_blocked_even_if_validator_bypassed(executor, ro_engine):
     assert not r.ok and r.error_code in ("25006", "42501")  # read-only transaction / insufficient privilege
     with ro_engine.connect() as conn:
         assert conn.execute(text("SELECT COUNT(*) FROM price_records")).scalar() > 0
+
+
+def test_executor_rejects_oversized_result_before_fetching(executor):
+    # REPEAT is blocked by the validator; call the executor directly to prove the size cap works.
+    r = executor.execute("SELECT REPEAT('x', 20000000) AS big")
+    assert not r.ok and r.error_code == RESULT_TOO_LARGE and r.dataframe.empty
+    assert "19.1 MB" in r.error and "Hint:" in r.error
+
+
+def test_executor_size_cap_covers_values_the_validator_cannot_bound(executor):
+    # Exponential growth through nested REPLACE uses only ordinary functions.
+    sql = "'xxxxxxxxxx'"
+    for _ in range(6):
+        sql = f"REPLACE({sql}, 'x', 'xxxxxxxxxx')"
+    v = validate_sql(f"SELECT {sql} AS big")
+    assert v.is_valid
+    r = executor.execute(v.safe_sql)
+    assert not r.ok and r.error_code == RESULT_TOO_LARGE
+
+
+def test_executor_size_probe_keeps_duplicate_columns_and_order(executor):
+    v = validate_sql("SELECT state_name AS a, state_name AS a FROM states ORDER BY state_name DESC", 50)
+    r = executor.execute(v.safe_sql)
+    assert r.ok and list(r.dataframe.columns) == ["a", "a"]
+    assert list(r.dataframe.iloc[:, 0]) == ["Synthetic State B", "Synthetic State A"]

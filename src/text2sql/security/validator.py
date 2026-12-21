@@ -11,10 +11,17 @@ Policy (allow-list first, deny-list as a second net):
    no row locks (FOR UPDATE / FOR SHARE).
 4. Only the six application tables (plus the query's own CTE names) may be
    referenced; schema qualifiers other than `public` are rejected, which
-   blocks pg_catalog / information_schema.
+   blocks pg_catalog / information_schema. A CTE name counts only for
+   unqualified references inside the scope where PostgreSQL would resolve it,
+   so a nested CTE called pg_user cannot hide an outer read of pg_user.
 5. Functions: anything matching the deny-list (pg_*, lo_*, dblink*,
    set_config, *_to_xml, ...) is rejected; functions SQLGlot does not know
    (parsed as "Anonymous") must be on an explicit allow-list.
+   Functions that build arbitrarily large values from tiny input (REPEAT,
+   LPAD, RPAD, SPACE, FORMAT, ...) are rejected; generate_series needs literal
+   bounds spanning at most MAX_SERIES_VALUES values. Session/server identity
+   (current_user, current_database, ...) and OID-alias casts such as
+   'x'::regclass, which look objects up in the catalog, are rejected too.
 6. The SQL that is executed is re-rendered from the validated AST, with a
    LIMIT enforced, so what runs is exactly what was checked.
 
@@ -23,9 +30,11 @@ defence in depth, not the only control.
 """
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import re
 from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
 
 import sqlglot
 from sqlglot import exp
@@ -67,6 +76,21 @@ ALLOWED_ANONYMOUS_FUNCTIONS = frozenset({
     "to_char", "to_date", "to_timestamp", "extract", "date_trunc",
 })
 
+# Known to SQLGlot (so not covered by the allow-list above) but able to turn a few
+# bytes of SQL into a huge value. LIMIT caps rows, not the size of one cell.
+HUGE_VALUE_FUNCTIONS = tuple(getattr(exp, n) for n in ("Repeat", "Pad", "Space", "Format", "Factorial")
+                             if hasattr(exp, n))
+# Session / server identity: never needed to answer a price question.
+IDENTITY_FUNCTIONS = tuple(getattr(exp, n) for n in (
+    "CurrentUser", "SessionUser", "CurrentRole", "CurrentDatabase", "CurrentCatalog", "CurrentSchema",
+    "CurrentSchemas") if hasattr(exp, n))
+# SQLGlot parses these PostgreSQL keywords as plain columns when unquoted.
+IDENTITY_KEYWORDS = frozenset({"user", "current_role", "current_user", "session_user", "system_user",
+                               "current_catalog", "current_schema"})
+SERIES_NODES = tuple(getattr(exp, n) for n in ("GenerateSeries", "ExplodingGenerateSeries") if hasattr(exp, n))
+MAX_SERIES_VALUES = 10_000
+MAX_TYPE_LENGTH = 1_000   # 'x'::char(10000000) pads to 10 MB; varchar(n) does not pad
+
 
 @dataclass
 class ValidationResult:
@@ -86,8 +110,126 @@ def _function_name(node: exp.Func) -> str:
     return node.sql_name().lower()
 
 
-def _cte_names(tree: exp.Expression) -> set[str]:
-    return {cte.alias_or_name.lower() for cte in tree.find_all(exp.CTE)}
+def _fold(identifier: exp.Expression | None) -> str:
+    """Name as PostgreSQL resolves it: unquoted folds to lower case, quoted is exact."""
+    if not isinstance(identifier, exp.Identifier):
+        return ""
+    return identifier.name if identifier.args.get("quoted") else identifier.name.lower()
+
+
+def _is_cte_reference(table: exp.Table, name: str) -> bool:
+    """True if an unqualified `name` resolves to a CTE that is in scope at `table`.
+
+    Walks outwards from the reference. A query's WITH list is visible throughout that
+    query; inside the list, a CTE sees only earlier siblings (all of them, itself
+    included, under WITH RECURSIVE).
+    """
+    def defines(ctes: list[exp.Expression]) -> bool:
+        return any(isinstance(c.args.get("alias"), exp.TableAlias) and _fold(c.args["alias"].this) == name
+                   for c in ctes)
+
+    child, node = table, table.parent
+    while node is not None:
+        if isinstance(node, exp.With):
+            siblings = node.expressions
+            if not node.args.get("recursive"):
+                siblings = siblings[:next(i for i, c in enumerate(siblings) if c is child)]
+            if defines(siblings):
+                return True
+            node = node.parent  # the query owning this WITH: its list was just handled
+        else:
+            with_ = node.args.get("with_") or node.args.get("with")
+            if with_ is not None and defines(with_.expressions):
+                return True
+        child, node = node, node.parent if node is not None else None
+    return False
+
+
+# --- generate_series bounds -------------------------------------------------
+_UNIT_SECONDS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 7 * 86400,
+                 "month": 28 * 86400, "year": 365 * 86400}  # shortest month/year: never undercounts
+_INTERVAL_RE = re.compile(r"^\s*([+-]?\d+(?:\.\d+)?)\s*([a-z]+?)s?\s*$", re.I)
+
+
+def _literal_number(node: exp.Expression | None) -> Decimal | None:
+    if isinstance(node, exp.Neg):
+        value = _literal_number(node.this)
+        return None if value is None else -value
+    if isinstance(node, exp.Literal) and not node.is_string:
+        try:
+            return Decimal(node.this)
+        except InvalidOperation:
+            return None
+    return None
+
+
+def _literal_datetime(node: exp.Expression | None) -> dt.datetime | None:
+    if not (isinstance(node, exp.Cast) and isinstance(node.this, exp.Literal) and node.this.is_string
+            and node.to.this in (exp.DataType.Type.DATE, exp.DataType.Type.TIMESTAMP)):
+        return None
+    try:
+        return dt.datetime.fromisoformat(node.this.this.strip()).replace(tzinfo=None)
+    except ValueError:
+        return None
+
+
+def _interval_seconds(node: exp.Expression | None) -> Decimal | None:
+    if isinstance(node, exp.Interval) and isinstance(node.this, exp.Literal):
+        text = f"{node.this.this} {node.args['unit'].name if node.args.get('unit') else ''}"
+    elif (isinstance(node, exp.Cast) and isinstance(node.this, exp.Literal)
+          and node.to.this == exp.DataType.Type.INTERVAL):
+        text = node.this.this
+    else:
+        return None
+    m = _INTERVAL_RE.match(text)
+    unit = _UNIT_SECONDS.get(m.group(2).lower()) if m else None
+    return Decimal(m.group(1)) * unit if unit else None
+
+
+def _series_error(node: exp.Expression) -> str | None:
+    start, end, step = (node.args.get(k) for k in ("start", "end", "step"))
+    low, high = _literal_number(start), _literal_number(end)
+    if low is not None and high is not None:
+        size = Decimal(1) if step is None else _literal_number(step)
+        span = high - low
+    else:
+        first, last = _literal_datetime(start), _literal_datetime(end)
+        if first is None or last is None:
+            return ("generate_series() needs literal number or DATE bounds "
+                    "(or group the real arrival_date values instead)")
+        size = _interval_seconds(step)
+        span = Decimal(int((last - first).total_seconds()))
+    if not size:
+        return "generate_series() needs a non-zero literal step"
+    if abs(span / size) + 1 > MAX_SERIES_VALUES:
+        return f"generate_series() may span at most {MAX_SERIES_VALUES:,} values"
+    return None
+
+
+def _value_errors(tree: exp.Expression) -> list[str]:
+    """Constructs that are read-only but can exhaust memory or expose server details."""
+    errors = []
+    for node in tree.walk():
+        if isinstance(node, HUGE_VALUE_FUNCTIONS):
+            name = "lpad/rpad" if isinstance(node, exp.Pad) else node.sql_name().lower()
+            errors.append(f"Function not allowed: {name}() can build very large values")
+        elif isinstance(node, SERIES_NODES):
+            problem = _series_error(node)
+            if problem:
+                errors.append(problem)
+        elif isinstance(node, IDENTITY_FUNCTIONS):
+            errors.append(f"Function not allowed: {node.sql_name().lower()} (session/server information)")
+        elif (isinstance(node, exp.Column) and not node.table and isinstance(node.this, exp.Identifier)
+              and not node.this.args.get("quoted") and node.name.lower() in IDENTITY_KEYWORDS):
+            errors.append(f"Function not allowed: {node.name.lower()} (session/server information)")
+        elif isinstance(node, exp.ObjectIdentifier):
+            errors.append(f"Type not allowed: {node.sql('postgres').lower()} (system catalog lookup)")
+        elif isinstance(node, exp.DataType) and node.this not in (
+                exp.DataType.Type.VARCHAR, exp.DataType.Type.TEXT):
+            lengths = [_literal_number(p.this) for p in node.expressions if isinstance(p, exp.DataTypeParam)]
+            if any(n is not None and n > MAX_TYPE_LENGTH for n in lengths):
+                errors.append(f"Type length not allowed: {node.sql('postgres').lower()} (max {MAX_TYPE_LENGTH})")
+    return errors
 
 
 def _enforce_limit(tree: exp.Expression, max_rows: int) -> tuple[exp.Expression, int | None]:
@@ -143,10 +285,11 @@ def validate_sql(sql: str, max_rows: int = 500) -> ValidationResult:
                      "Command": "unparsed/utility command"}.get(kind, kind.upper())
             errors.append(f"Forbidden operation: {label}")
 
-    ctes = _cte_names(tree)
+    errors.extend(_value_errors(tree))
+
     tables: set[str] = set()
     for table in tree.find_all(exp.Table):
-        name = (table.name or "").lower()
+        name = _fold(table.this)
         schema = (table.db or "").lower()
         catalog = (table.catalog or "").lower()
         if isinstance(table.this, exp.Func):  # table function e.g. generate_series(...)
@@ -154,7 +297,7 @@ def validate_sql(sql: str, max_rows: int = 500) -> ValidationResult:
         if catalog or schema not in ALLOWED_SCHEMAS:
             errors.append(f"Schema-qualified access is not allowed: {table.sql('postgres')}")
             continue
-        if name in ctes:
+        if not schema and _is_cte_reference(table, name):
             continue
         if name not in ALLOWED_TABLES:
             errors.append(f"Table not allowed: {name!r}. Allowed: {', '.join(sorted(ALLOWED_TABLES))}")

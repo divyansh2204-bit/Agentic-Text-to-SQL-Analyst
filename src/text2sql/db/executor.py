@@ -5,10 +5,14 @@ Controls applied here (in addition to the validator and the DB role):
   CREATEROLE/CREATEDB, or any write privilege on the application tables);
 * every query runs in `BEGIN READ ONLY` with `SET LOCAL statement_timeout`,
   and the transaction is always rolled back;
-* at most ``max_rows`` rows are returned (truncation is reported).
+* at most ``max_rows`` rows are returned (truncation is reported);
+* the result size is measured inside PostgreSQL first, and nothing is fetched
+  if it exceeds ``MAX_RESULT_BYTES``. (The driver buffers the whole result on
+  execute, so a check after fetching would be too late to protect memory.)
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -19,6 +23,10 @@ from sqlalchemy.exc import DBAPIError, OperationalError
 
 from text2sql.config import Settings
 from text2sql.security.validator import ALLOWED_TABLES
+
+MAX_RESULT_BYTES = 5 * 1024 * 1024
+RESULT_TOO_LARGE = "RESULT_TOO_LARGE"   # not an SQLSTATE: raised by this module
+_QUERY_START = re.compile(r"\s*(\(\s*)*(select|with)\b", re.I)
 
 
 class UnsafeConnectionError(RuntimeError):
@@ -33,7 +41,7 @@ class ExecutionResult:
     truncated: bool = False
     elapsed_ms: float = 0.0
     error: str | None = None
-    error_code: str | None = None   # PostgreSQL SQLSTATE
+    error_code: str | None = None   # PostgreSQL SQLSTATE, or RESULT_TOO_LARGE
     timed_out: bool = False
 
 
@@ -83,6 +91,14 @@ class ReadOnlyExecutor:
         return user
 
     # ------------------------------------------------------------------
+    @staticmethod
+    def _result_bytes(conn, safe_sql: str) -> int:
+        """Size of the result computed by the server (validated SQL is always SELECT/WITH and LIMITed)."""
+        if not _QUERY_START.match(safe_sql):
+            return 0
+        return int(conn.exec_driver_sql(
+            f"SELECT COALESCE(SUM(pg_column_size(_probe.*)), 0) FROM (\n{safe_sql}\n) AS _probe").scalar())
+
     def execute(self, safe_sql: str) -> ExecutionResult:
         """Run SQL that has ALREADY passed `validate_sql` (use its `safe_sql`)."""
         self.verify_role()
@@ -92,6 +108,14 @@ class ReadOnlyExecutor:
             with self.engine.connect() as conn:
                 conn.exec_driver_sql("BEGIN READ ONLY")  # SQLAlchemy autobegin is lazy; this starts it
                 conn.exec_driver_sql(f"SET LOCAL statement_timeout = {int(self.settings.statement_timeout_ms)}")
+                size = self._result_bytes(conn, safe_sql)
+                if size > MAX_RESULT_BYTES:
+                    conn.rollback()
+                    return ExecutionResult(
+                        ok=False, error_code=RESULT_TOO_LARGE, elapsed_ms=(time.perf_counter() - start) * 1000,
+                        error=f"Result too large: {size / 1024 / 1024:.1f} MB (limit "
+                              f"{MAX_RESULT_BYTES / 1024 / 1024:.0f} MB). Hint: select fewer or shorter columns, "
+                              "aggregate to numbers, and do not concatenate long strings.")
                 cursor = conn.exec_driver_sql(safe_sql)
                 columns = list(cursor.keys())
                 rows = cursor.fetchmany(max_rows + 1)
