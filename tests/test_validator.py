@@ -220,6 +220,8 @@ def test_saved_benchmark_sql_passes():
     """Every query a recorded run executed (or that failed only in the database) is still accepted."""
     checked = 0
     for path in sorted((EVAL_DIR / "results").glob("*.json")):
+        if path.name.startswith("."):  # git-ignored resume state of a paced run, not a result file
+            continue
         for item in json.loads(path.read_text())["results"]:
             if item["sql"] and not any(e["stage"] == "validation" for e in item["errors"]):
                 r = validate_sql(item["sql"])
