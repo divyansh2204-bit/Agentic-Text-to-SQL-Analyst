@@ -20,7 +20,10 @@ def make_llm(settings) -> LLM:
     if provider == "ollama":
         from text2sql.llm.ollama import OllamaLLM
         return OllamaLLM(settings.ollama_base_url, settings.ollama_model, settings.llm_timeout_s)
+    if provider == "groq":
+        from text2sql.llm.groq import GroqLLM
+        return GroqLLM(settings.groq_model, settings.groq_fallback_model, settings.groq_timeout_s)
     if provider == "mock":
         from text2sql.llm.mock import MockLLM
         return MockLLM()
-    raise ValueError(f"Unknown LLM_PROVIDER {settings.llm_provider!r} (use 'ollama' or 'mock')")
+    raise ValueError(f"Unknown LLM_PROVIDER {settings.llm_provider!r} (use 'ollama', 'groq' or 'mock')")
