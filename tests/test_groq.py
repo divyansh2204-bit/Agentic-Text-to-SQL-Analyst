@@ -86,6 +86,18 @@ def test_fallback_only_when_model_is_gone(calls):
     assert [c["json"]["model"] for c in sent] == ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
 
 
+def test_short_rate_limit_is_waited_out_once(calls, monkeypatch):
+    queue, sent = calls
+    slept = []
+    monkeypatch.setattr(groq_mod.time, "sleep", slept.append)
+    queue += [FakeResp(429, {"error": {"message": "Rate limit reached"}}, {"retry-after": "3"}), ok()]
+    assert GroqLLM(api_key=FAKE_KEY).complete("s", "u") == "SELECT 1"
+    assert slept == [pytest.approx(3.2)] and len(sent) == 2
+    queue += [FakeResp(429, None, {"retry-after": "2"}), FakeResp(429, None, {"retry-after": "2"})]
+    with pytest.raises(LLMError, match="retry after 2 s"):
+        GroqLLM(api_key=FAKE_KEY).complete("s", "u")
+
+
 def test_rate_limit_does_not_use_fallback(calls):
     queue, sent = calls
     queue.append(FakeResp(429, {"error": {"message": "Rate limit reached for model"}}, {"retry-after": "17"}))

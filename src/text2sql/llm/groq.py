@@ -16,6 +16,7 @@ import os
 import re
 import sys
 import threading
+import time
 
 import requests
 
@@ -34,6 +35,7 @@ _CLEAN = str.maketrans({
     "\u2018": "'", "\u2019": "'",
     "\u200b": None, "\u200c": None, "\u200d": None, "\u2060": None, "\ufeff": None,
 })
+SHORT_RETRY_MAX_S = 10.0   # a 429 with a retry-after this short is waited out once (burst limit)
 _KEY_LIKE = re.compile(r"gsk_[A-Za-z0-9]+")
 _MODEL_GONE = re.compile(r"decommission|not found|does not exist|no longer supported|model_not_found", re.I)
 
@@ -154,7 +156,7 @@ class GroqLLM:
         self._local.usage = None
         if not self._key():
             raise LLMError("Live answers are unavailable: GROQ_API_KEY is not configured.")
-        model, use_json, tried_fallback, tried_plain = self.model, json_mode, False, False
+        model, use_json, tried_fallback, tried_plain, waited = self.model, json_mode, False, False, False
         while True:
             resp = self._post(self._payload(model, system, user, use_json))
             try:
@@ -184,6 +186,10 @@ class GroqLLM:
                 continue
             if code == 429:
                 wait = _parse_seconds(resp.headers.get("retry-after"))
+                if wait is not None and wait <= SHORT_RETRY_MAX_S and not waited:
+                    time.sleep(wait + 0.2)
+                    waited = True
+                    continue
                 raise LLMError("Groq rate limit reached" + (f"; retry after {wait:.0f} s." if wait else "; try again "
                                                             "in a minute."))
             if code in (401, 403):

@@ -204,18 +204,33 @@ class PacedLLM:
         self.budget = budget
         self.calls = 0
         self.tokens = 0
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+        self.errors = 0              # LLMError raised by the model call (rate limit, timeout, ...)
+        self.last_error = ""
 
     @property
     def name(self) -> str:
         return self.inner.name
 
     def complete(self, system: str, user: str, json_mode: bool = False) -> str:
-        entry = self.budget.reserve(estimate_tokens(system, user))
-        usage = None
+        try:
+            entry = self.budget.reserve(estimate_tokens(system, user))
+        except LLMError as e:
+            self.errors += 1
+            self.last_error = str(e)
+            raise
         try:
             return self.inner.complete(system, user, json_mode=json_mode)
+        except LLMError as e:
+            self.errors += 1
+            self.last_error = str(e)
+            raise
         finally:
             usage = getattr(self.inner, "last_usage", None)
             self.budget.settle(entry, usage)
             self.calls += 1
             self.tokens += entry.tokens
+            if usage:
+                self.prompt_tokens += int(usage.get("prompt_tokens") or 0)
+                self.completion_tokens += int(usage.get("completion_tokens") or 0)
