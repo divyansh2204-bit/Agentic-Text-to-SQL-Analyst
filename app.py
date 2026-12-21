@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import sys
+import traceback
 from datetime import datetime
 from pathlib import Path
 
@@ -73,6 +74,14 @@ def shared_budget():
 def shared_cache():
     from text2sql.cloud.support import AnswerCache
     return AnswerCache()
+
+
+def log_start_failure(e: Exception) -> None:
+    """Server log only: exception type and the failing frame (file:line in function), never the message,
+    which can contain the connection URL."""
+    frames = traceback.extract_tb(e.__traceback__)
+    where = f" at {Path(frames[-1].filename).name}:{frames[-1].lineno} in {frames[-1].name}" if frames else ""
+    print(f"live demo: agent start failed: {type(e).__name__}{where}", file=sys.stderr, flush=True)
 
 
 def live_unavailable_reason(settings) -> str:
@@ -267,7 +276,7 @@ def main() -> None:
             try:
                 load_agent()   # build the ChromaDB index and connect once, at startup
             except Exception as e:  # noqa: BLE001 - details stay in the server log
-                print(f"live demo: agent start failed: {type(e).__name__}", file=sys.stderr, flush=True)
+                log_start_failure(e)
         tab_ask, tab_bench = st.tabs(["Ask a question", "Recorded benchmark"])
         with tab_ask:
             ask(settings)
@@ -366,7 +375,7 @@ def cloud_run(settings, question: str) -> None:
     try:
         agent = load_agent()
     except Exception as e:  # noqa: BLE001 - never show connection details to visitors
-        print(f"live demo: agent start failed: {type(e).__name__}", file=sys.stderr, flush=True)
+        log_start_failure(e)
         st.error("Live answers are unavailable right now (the database or model connection failed). "
                  "The recorded benchmark results are still available in their tab.")
         return None
