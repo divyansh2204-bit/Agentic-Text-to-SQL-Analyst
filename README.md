@@ -2,6 +2,15 @@
 
 A natural-language analytics application for exploring Agmarknet commodity prices across four Indian districts. Users ask questions in plain English and receive SQL queries, result tables, charts and short explanations.
 
+## Live demo
+
+**[Open the live app](https://agentic-text-to-sql-analyst.streamlit.app/)**: ask questions in
+plain English; the agent writes and runs read-only SQL on a Neon copy of the database using
+openai/gpt-oss-120b via Groq's free tier (limited daily budget, up to 2 attempts; this setup
+scored 20/22 answerable, 28/30 overall on the benchmark). The recorded local qwen2.5-coder:7b
+runs (18/22, 26/30) are shown in the app. Source: branch `streamlit-cloud-demo` (see
+`deploy/README.md`).
+
 The application uses LangGraph to coordinate question interpretation, context retrieval, SQL generation, validation and execution. It runs a local Qwen model through Ollama and queries PostgreSQL through a read-only database role.
 
 The dataset contains **143,980 cleaned price records**. In the recorded 30-question benchmark, the application achieved **81.8% result-equivalence accuracy on 22 answerable questions** and **86.7% overall behaviour accuracy**. See [Evaluation](#evaluation) for the methodology and limitations.
