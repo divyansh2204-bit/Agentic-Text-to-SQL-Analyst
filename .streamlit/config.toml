@@ -1,0 +1,8 @@
+# Read by Streamlit Community Cloud (and locally; these settings do not change app behaviour).
+# No server.address: Community Cloud sets it.
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
